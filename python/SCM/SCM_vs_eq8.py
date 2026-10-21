@@ -11,8 +11,8 @@ from scipy.integrate import solve_bvp
 scm_run_name = "ctrl"
 
 def scm_vs_ekman(scm_run_name, color, day_or_night, 
-                 angle_bool=False, equal_axis_bool=False, 
-                 show_ABL_height = False, show_ek_height = False):
+                 angle_bool=False, equal_axis_bool=False, print_transport=False, 
+                 show_ABL_height=False, show_ek_height=False):
     
     nu_range = (0, 40)
     U_range = (-3, 26)
@@ -77,7 +77,7 @@ def scm_vs_ekman(scm_run_name, color, day_or_night,
     dV_dz = np.array([np.interp(Zhalf[it], Zfull[it][::-1], dV_dz_full[it][::-1]) for it in range(NT)])
     
     # Eddy kinematic viscosity through least-squares
-    NU_EDDY = (TAU_U * dU_dz + TAU_V * dV_dz) / (dU_dz**2 + dV_dz**2)
+    NU_EDDY = (TAU_U * dU_dz + TAU_V * dV_dz) / (dU_dz**2 + dV_dz**2+1e-12)
     h_ek = np.sqrt(2*np.max(NU_EDDY)/F_CORIOLIS)
     
     #Find local time and use that to find Day and Night masks
@@ -282,6 +282,59 @@ def scm_vs_ekman(scm_run_name, color, day_or_night,
     
     ekman = {regime: solve_ekman(profiles[regime]) for regime in ['day', 'night']}
     
+    # ============================================================================
+    # Ekman transport T = int_0^ZMAX (U - Ug) dz   (complex: real = x, imag = y)
+    # x is along Vg, y is across Vg (rotated frame)
+    # ============================================================================
+    trapz = getattr(np, 'trapezoid', None) or np.trapz
+    
+    def ekman_transport(SCM, ek, regime):
+        Ug = ek['Ug']
+        f = F_CORIOLIS
+    
+        # --- SCM: integrate the mean profiles, with U = 0 assumed at z = 0 ---
+        z_up = np.concatenate(([0.0], Z_SCM_AVG[::-1]))                       # ascending heights
+        u_up = np.concatenate(([0.0], SCM['u'][::-1]))
+        v_up = np.concatenate(([0.0], SCM['v'][::-1]))
+        T_scm = complex(trapz(u_up - Ug.real, z_up), trapz(v_up - Ug.imag, z_up)) / 1000
+    
+        # --- Ekman solution: integrate the BVP solution on a fine grid ---
+        zz = np.linspace(0, ZMAX, 4000)
+        Ur, Ui, _, _ = ek['sol_vel'].sol(zz)
+        T_ek = complex(trapz(Ur - Ug.real, zz), trapz(Ui - Ug.imag, zz)) / 1000
+    
+        # --- Check with T = i*tau(0)/f ---
+        tau0_ek = complex(*ek['sol_tau'].sol(0.0)[[0, 2]])
+        tau0_scm = complex(SCM['tau_u'][-1], SCM['tau_v'][-1])                # lowest half level = surface
+        
+        T_ek_tau = 1j * tau0_ek / f /1000
+        T_scm_tau = 1j * tau0_scm / f /1000
+    
+        print(f"\n{scm_run_name} — {regime}")
+        print("Ekman transport T [m²/s 10⁻³]")
+        print("-" * 68)
+        print(f"{'Domain':<30} {'Tx':>10} {'Ty':>10} {'|T|':>10}")
+        print("-" * 68)
+        
+        #print(f"{'SCM: U - Ug integral':<30} "
+              #f"{T_scm.real:10.1f} {T_scm.imag:10.1f} {abs(T_scm):10.1f}")
+        
+        #print(f"{'Ekman: U - Ug integral':<30} "
+              #f"{T_ek.real:10.1f} {T_ek.imag:10.1f} {abs(T_ek):10.1f}")
+        
+        print(f"{'SCM':<30} "
+              f"{T_scm_tau.real:10.1f} {T_scm_tau.imag:10.1f} {abs(T_scm_tau):10.1f}")
+        
+        print(f"{'Ekman':<30} "
+              f"{T_ek_tau.real:10.1f} {T_ek_tau.imag:10.1f} {abs(T_ek_tau):10.1f}")
+        
+        print("-" * 68)
+
+
+        return T_scm, T_ek
+    
+    
+        
     
     # =========================================================
     # PLOTTING
@@ -294,6 +347,10 @@ def scm_vs_ekman(scm_run_name, color, day_or_night,
         SCM = profiles[regime]
         # Extract analytical data
         ek = ekman[regime]
+        
+        if print_transport: 
+            ekman_transport(SCM, ek, regime)
+        
         taur_ek, _, taui_ek, _ = ek['sol_tau'].sol(Z_PLOT_EK)
         Ur_ek, Ui_ek, _, _     = ek['sol_vel'].sol(Z_PLOT_EK)
         # Compare SCM and Ekman turning angles at the same height
@@ -366,7 +423,9 @@ def scm_vs_ekman(scm_run_name, color, day_or_night,
         plt.suptitle(f'{regime.capitalize()} Mean Profiles: {scm_run_name}', fontsize=14)
         plt.tight_layout()
         plt.savefig(f"SCM/scm_runs_figs/{scm_run_name}_{regime}.png", dpi=400)
-        print(f"saved as SCM/scm_runs_figs/{scm_run_name}_{regime}.png")
+        
+        if not print_transport: 
+            print(f"saved as SCM/scm_runs_figs/{scm_run_name}_{regime}.png")
 
         #plt.show()
     
@@ -382,16 +441,19 @@ def scm_vs_ekman(scm_run_name, color, day_or_night,
 # THE ACTUAL RUNNING OF THE FILES
 ###############################################################################
 
-run_names = [("ctrl", "day"), 
-             ("ctrl", "night"),
-             ("A_rough_strongwind", "day"),  
-             ("B_stable", "night"), 
-             ("C_soil_dry", "day"), 
-             ("C_soil_wet", "day"), ]
+run_names = [("ctrl", "day", False), 
+             ("ctrl", "night", False),
+             ("A_rough_strongwind", "day", True),  
+             ("B_stable", "day", True), 
+             ("C_soil_dry", "day", True), 
+             ("C_soil_wet", "day", True), ]
 
 for i, run in enumerate(run_names):
-    name, time = run
-    scm_vs_ekman(scm_run_name=name , color=f"C{i}", day_or_night=time, 
-                 angle_bool=True, equal_axis_bool=True, show_ek_height=False)
+    name, time, axis = run
+    
+    scm_vs_ekman(scm_run_name=name, color=f"C{i}", day_or_night=time, equal_axis_bool=axis, 
+                 angle_bool=True, 
+                 show_ek_height=False,
+                 print_transport=False)
 
 plt.close("all")
