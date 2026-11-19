@@ -1,0 +1,191 @@
+\documentclass[a4paper,10pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[a4paper,margin=25mm,headsep=5mm,headheight=12pt]{geometry}
+\frenchspacing
+\usepackage{amsmath,amssymb,amsfonts,amsthm}  
+\usepackage{hyperref} 
+\hypersetup{
+    colorlinks, 
+    citecolor=black,
+    filecolor=black, 
+    linkcolor=black,
+    urlcolor=black
+}
+\usepackage{setspace}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage[separate-uncertainty=true]{siunitx} 
+\sisetup{
+  range-phrase=--,
+  detect-all,
+  output-decimal-marker={.},
+  range-units=single,
+  per-mode=reciprocal, 
+}
+\usepackage{url}
+\usepackage{verbatim}
+\usepackage[toc,acronym]{glossaries}
+\usepackage{booktabs} 
+\usepackage{fancyhdr} 
+\usepackage{lipsum}
+\usepackage{lastpage} 
+\usepackage{float} 
+\usepackage{listings} 
+\usepackage{comment} 
+\usepackage{tcolorbox}
+\usepackage[ddmmyyyy]{datetime}
+\usepackage[english]{babel} 
+
+\newdateformat{usvardate}{\monthname[\THEMONTH] \THEDAY, \THEYEAR}
+
+
+\captionsetup{width=0.9\textwidth,font=footnotesize,labelfont=bf,labelsep=colon}
+\renewcommand{\dateseparator}{--}
+
+\makeatletter
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2em}
+
+
+\bibliographystyle{unsrt}
+
+% MY OWN PACKAGES
+
+
+\newcommand{\abs}[1]{\left| #1 \right|}
+
+\newcommand{\expectation}[1]{\left< #1 \right>}
+
+\newcommand{\scalar}[2]{\left< #1 | #2 \right> }
+
+\newcommand{\derivate}[2]{\frac{\partial #1}{\partial#2}}
+
+\newcommand{\expscalar}[2]{\left< #1 \left| #2\right| #1 \right>}
+
+\newcommand{\optscalar}[3]{\left< #1 \left| #2\right| #3 \right>}
+
+\newcommand{\set}[1]{\left\{#1 \right\}}
+
+\newcommand{\norm}[1]{\left\|\Vec{#1} \right\|}
+
+\newcommand{\expect}[1]{\left\langle #1 \right\rangle}
+
+\newcommand{\nuc}[2]{\text{${}^{#1}$#2}}
+
+\newcommand{\uvec}[1]{\mathbf{\hat{#1}}}
+
+
+\DeclareSIUnit\angstrom{\protect \text {Å}}
+
+\DeclareSIUnit\atomicmassunit{u}
+
+\newenvironment{question}
+  {\begin{tcolorbox}[colframe=white!50!black, colback=white!10!white, title=Question] }
+  {\end{tcolorbox}}           
+
+\newenvironment{answer}
+  {\begin{tcolorbox}[colframe=white!50!black, colback=white!10!white, title=Answer] }
+  {\end{tcolorbox}}     
+  
+
+
+
+
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}           
+\fancyhead[R]{\thepage}     
+\renewcommand{\headrulewidth}{0pt} 
+\renewcommand{\footrulewidth}{0pt} 
+
+
+% --- Title info ---
+\title{Linjärt ökande profil}
+\author{Fredrik Bergelv}
+\date{\today}
+
+
+\makeatletter
+\renewcommand{\maketitle}{
+  \vspace*{0.1cm} 
+  \rule{\textwidth}{0.4pt}
+  \begin{center}
+    {\LARGE \textbf{\@title}\par}
+    \vskip 0.5em
+    {\large \@author\par}
+    \vskip 0.25em
+    {\small \@date\par}
+    \vskip 0.5em
+    \rule{\textwidth}{0.4pt}
+  \end{center}
+  \vskip 1em
+}
+\makeatother
+
+\begin{document}
+
+\maketitle
+
+
+Vi ansätter att viskositeten är 
+\begin{equation} \nu(z)=\nu_0 + \nu_1 \frac{z}{H_\text{BL}}\end{equation}
+där viskalar höjden med någon ariträr höjd, men väljer här höjden på skitet $H_\text{BL}$. Definera den relativa z-kordinaten $\tilde{z}=z/H_\text{BL}$ ger 
+\begin{equation} \nu(z)=\nu_1\left(\epsilon + \tilde{z}\right)\end{equation}
+där $\epsilon$ är förhållandet mellan viskositetn vid marken och ökningen av viskositeten från marken till höjden $H\text{BL}$. Dett förvandlar Ekman ekvationen till 
+\begin{equation}\frac{\mathrm{d}^2\tau}{\mathrm{d}\tilde{z}^2}=\frac{2i\varphi_\text{BL}^2}{\tilde{z}+\epsilon}\tau\end{equation}
+där det dimensionlösa talet är $\varphi_\text{BL}$ vilket är förhålandet mellan $H_\text{BL}$ och Ekmanhöjden för viskoiteten vid samma höjd. 
+
+Denna lösning kan delas upp i två scenarion utifrån randvilkoren
+\begin{equation} \tau'(z=0)=-ifU_g \quad \tau(\tilde{z}\to\text{GRÄNS})=0\end{equation}
+
+Den övre gränsen är i det modifierade randvilkoret $\text{GRÄNS}=1$, annars är det $\text{GRÄNS}=\infty$. 
+\newpage
+\subsection*{Om $\text{GRÄNS} = 1$}
+
+Randvillkoren är $\tau'(0)=-ifU_g$ och $\tau(1)=0$. Vi definierar 
+\begin{equation}X(\tilde z)=2(1+i)\varphi_{\mathrm{BL}}\sqrt{\epsilon+\tilde z}, \quad X_0=2(1+i)\varphi_{\mathrm{BL}}\sqrt{\epsilon} \quad X_H=2(1+i)\varphi_{\mathrm{BL}}\sqrt{\epsilon+1}\end{equation} 
+Lösningen kan då skrivas som 
+\begin{equation}\tau(\tilde z)=C\sqrt{\epsilon+\tilde z}\left[I_1(X(\tilde z))K_1(X_H)-K_1(X(\tilde z))I_1(X_H)\right]\end{equation} 
+vilket automatiskt uppfyller $\tau(1)=0$. Genom att använda randvillkoret $\tau'(0)=-ifU_g$ erhålls \begin{equation}C=-\frac{(1+i)fU_g}{2\varphi_{\mathrm{BL}}\left[I_0(X_0)K_1(X_H)+K_0(X_0)I_1(X_H)\right]}\end{equation}
+
+Den slutliga lösningen blir alltså 
+\begin{equation}\tau(\tilde z)=-\frac{(1+i)fU_g\sqrt{\epsilon+\tilde z}}{2\varphi_{\mathrm{BL}}\left[I_0(X_0)K_1(X_H)+K_0(X_0)I_1(X_H)\right]}\left[I_1(X(\tilde z))K_1(X_H)-K_1(X(\tilde z))I_1(X_H)\right]\end{equation}
+
+\subsection*{Om $\text{GRÄNS} = \infty$}
+
+Nu använder vi randvillkoren $\tau'(0)=-ifU_g$ och $\lim_{\tilde z\to\infty}\tau(\tilde z)=0$. Eftersom $I_1(X)$ växer exponentiellt medan $K_1(X)$ avtar exponentiellt för stora argument måste lösningen enbart innehålla $K_1$. Vi får därför 
+\begin{equation}\tau(\tilde z)=C\sqrt{\epsilon+\tilde z}K_1(X(\tilde z))\end{equation}
+Med hjälp av randvillkoret vid marken erhålls 
+\begin{equation}C=\frac{(1+i)fU_g}{2\varphi_{\mathrm{BL}}K_0(X_0)}\end{equation}
+Den slutliga lösningen blir därmed 
+\begin{equation}\tau(\tilde z)=\frac{(1+i)fU_g\sqrt{\epsilon+\tilde z}}{2\varphi_{\mathrm{BL}}K_0(X_0)}K_1(X(\tilde z))\end{equation}
+
+I det första fallet tvingas lösningen till noll vid den ändliga höjden $\tilde z=1$, medan den i det andra fallet avtar asymptotiskt mot noll när $\tilde z\to\infty$.
+
+\subsection*{Markvinkeln}
+Att bestämma markvinkeln kräver att man tar argumentet av detta, vilket inte är trivialt. därför gör vi detta numeriskt. Detta gav följande figurer.
+
+\begin{figure}
+  \centering
+  \includegraphics[width=0.8\textwidth]{antag_1_randvillkor.png}
+\end{figure}
+
+\begin{figure}
+  \centering
+  \includegraphics[width=0.8\textwidth]{antag_infty_randvillkor.png}
+\end{figure}
+
+
+
+\end{document}
+
+
+
+
+
+
+

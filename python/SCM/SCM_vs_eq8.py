@@ -437,6 +437,7 @@ def scm_vs_ekman(scm_run_name, color, day_or_night,
         plot_regime('day',  color)
         plot_regime('night',  color)
 
+"""
 #################################################################################
 # THE ACTUAL RUNNING OF THE FILES
 ###############################################################################
@@ -457,3 +458,4 @@ for i, run in enumerate(run_names):
                  print_transport=False)
 
 plt.close("all")
+"""
