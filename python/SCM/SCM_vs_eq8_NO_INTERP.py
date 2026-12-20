@@ -1,7 +1,7 @@
 """
-Created on Wed Nov 18 11:04:00 2026
-
-@author: fredrik
+SCM vs. numerical Ekman equation on the SCM's own grid (SCM viscosity).
+Reference geostrophic wind (rotation + normalisation): mean over all heights (UG_MODE = "mean")
+or at a fixed height (UG_MODE = "height").
 """
 
 import os
@@ -13,9 +13,12 @@ import xarray as xr
 # PARAMETERS
 # ============================================================================
 SAVE = True
-INFO = False
+INFO = True
 
 ZMAX = 2e3                    # How high should we go?
+UG_MODE = "mean"              # "mean": height-weighted mean of Ug from ground to ZMAX
+                              # "height": Ug at the fixed height Z_UG
+Z_UG = 1e3                    # Height [m above ground] used if UG_MODE == "height" (must be <= ZMAX)
 OMEGA = 7.2921e-5             # Earth's rotation rate
 RHO = 1.225                   # kg/m3, turb_flx is divided by this to get kinematic stress (check the units!)
 NU_MIN = 1.51e-5              # molecular viscosity as lowest possible value
@@ -24,6 +27,13 @@ INCLUDE_TENDENCIES = False    # False: pure steady Ekman equation
                               # True : add the SCM's own unsteady + advection terms (see solve_ekman)
 FIG_DIR = "SCM/scm_runs_figs"
 os.makedirs(FIG_DIR, exist_ok=True)
+
+if UG_MODE not in ("mean", "height"):
+    raise ValueError('UG_MODE must be "mean" or "height".')
+if UG_MODE == "height" and Z_UG > ZMAX:
+    raise ValueError("Z_UG must be <= ZMAX, otherwise the geostrophic wind is outside the loaded profile.")
+
+UG_LABEL = "mean" if UG_MODE == "mean" else f"z={Z_UG:.0f}\\,\\mathrm{{m}}"
 
 def rms(a):
     "root-mean-square function"
@@ -72,15 +82,33 @@ def load_run_data(name):
                 H_ABL=dsd.pbl_height.data.astype(float), z0=dsd.rough_len_mom.mean().item(),
                 f=2*OMEGA*np.sin(np.radians(dsin.lat.isel(time=0).data)))
 
+def value_at_height(field, zf, z_target):
+    "Interpolate a (time, level) field to the height z_target at every time step (levels ordered top -> ground)"
+    return np.array([np.interp(z_target, zf[i, ::-1], field[i, ::-1].real)
+                     + 1j*np.interp(z_target, zf[i, ::-1], field[i, ::-1].imag)
+                     for i in range(field.shape[0])])
+
+def layer_mean(field, zh):
+    "Height-weighted mean over all full levels (weights = layer thickness between half levels), per time step"
+    dzt = zh[:, :-1] - zh[:, 1:]
+    return np.sum(field*dzt, axis=1) / np.sum(dzt, axis=1)
+
 # ============================================================================
-# 2) MEAN PROFILES (day or night), rotated so that Ug(top) points along +x
+# 2) MEAN PROFILES (day or night), rotated so that the reference Ug points along +x
 # ============================================================================
 def mean_profiles(run, mask):
-    rot = np.exp(-1j*np.angle(run['UG'][mask, 0]))[:, None]
+    zf_t, zh_t = run['zf'][mask], run['zh'][mask]
+    if UG_MODE == "mean":
+        UG_ref_t = layer_mean(run['UG'][mask], zh_t)                # height-weighted mean Ug, every time step
+    else:
+        UG_ref_t = value_at_height(run['UG'][mask], zf_t, Z_UG)     # Ug at Z_UG, every time step
+    rot = np.exp(-1j*np.angle(UG_ref_t))[:, None]
+
     U   = np.nanmean(run['U'][mask]   * rot, axis=0)
     UG  = np.nanmean(run['UG'][mask]  * rot, axis=0)
     TAU = np.nanmean(run['TAU'][mask] * rot, axis=0)
-    zf, zh = run['zf'][mask].mean(axis=0), run['zh'][mask].mean(axis=0)
+    Ug_ref = np.nanmean(UG_ref_t * rot[:, 0])                       # mean rotated reference Ug (real, along +x)
+    zf, zh = zf_t.mean(axis=0), zh_t.mean(axis=0)
     f = run['f']
 
     # Shear on the half levels. Half level j lies between full levels j-1 and j.
@@ -99,8 +127,8 @@ def mean_profiles(run, mask):
     dz = zh[:-1] - zh[1:]
     resid = (tau_model[:-1] - tau_model[1:])/dz - 1j*f*(U - UG)
 
-    out = dict(zf=zf, zh=zh, dz=dz, U=U, UG=UG, TAU=TAU, nu=nu, tau_model=tau_model, resid=resid,
-               angle=np.degrees(np.angle(U[-1])), H_ABL=np.mean(run['H_ABL'][mask]),
+    out = dict(zf=zf, zh=zh, dz=dz, U=U, UG=UG, Ug_ref=Ug_ref, TAU=TAU, nu=nu, tau_model=tau_model,
+               resid=resid, angle=np.degrees(np.angle(U[-1])), H_ABL=np.mean(run['H_ABL'][mask]),
                ustar=np.sqrt(abs(TAU[-1])), nu_ground=nu[-1])
     if run['TEND'] is not None:                                    # units check against the SCM's own tendency
         tend = np.nanmean(run['TEND'][mask]*rot, axis=0)
@@ -220,13 +248,16 @@ def scm_vs_ekman(name, color, day_or_night, angle_bool=True, equal_axis_bool=Fal
         angle_ek = plot_regime(run, p, U_ek, tau_ek, regime, color, angle_bool, equal_axis_bool,
                                show_ABL_height, show_ek_height)
 
-        dev_U = rms(U_ek - p['U']) / abs(p['UG'][0])
+        Ug = p['Ug_ref']
+        ug_txt = "mean over all heights" if UG_MODE == "mean" else f"z = {Z_UG:.0f} m"
+        dev_U = rms(U_ek - p['U']) / abs(Ug)
         dev_tau = rms(tau_ek - p['TAU']) / abs(p['TAU'][-1])
         steady = rms(p['resid']) / rms(run['f']*(p['U'] - p['UG']))   # 0 = SCM is in steady Ekman balance
         out[regime] = dict(z0=run['z0'], ustar=p['ustar'], nu_ground=p['nu_ground'], dev_U=dev_U,
                            dev_tau=dev_tau, theta_scm=p['angle'], theta_ek=angle_ek, steady=steady)
         if INFO:
-            print(f"  {regime}: z0 = {run['z0']:.3f} m, u* = {p['ustar']:.3f} m/s, nu(ground) = {p['nu_ground']:.3f} m2/s | "
+            print(f"  {regime}: z0 = {run['z0']:.3f} m, u* = {p['ustar']:.3f} m/s, nu(ground) = {p['nu_ground']:.3f} m2/s, "
+                  f"Ug ({ug_txt}) = {abs(Ug):.2f} m/s | "
                   f"dev_U = {dev_U:.3f}, dev_tau = {dev_tau:.3f} | angle SCM = {p['angle']:.1f}, eq.8 = {angle_ek:.1f} | "
                   f"|residual| / |Coriolis term| = {steady:.2f}")
             if 'tend_check' in p:

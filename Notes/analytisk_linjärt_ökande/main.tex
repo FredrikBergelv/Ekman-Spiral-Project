@@ -129,54 +129,109 @@
 \begin{document}
 
 \maketitle
+ 
+\section{Dimensionslös analys utan extern parameter}
+Vi ansätter att viskositeten är linjär enligt 
+\begin{equation} \nu(z)=\nu_0 + \frac{\mathrm{d}\nu}{\mathrm{d}z}z
+\end{equation}
+där derivatan av viskositeten är konstant. Utifrån en dimensionsanalys kan vi definiera en skalhöjd som 
+\begin{equation}
+  H={\nu_0} \big/ {\frac{\mathrm{d}\nu}{\mathrm{d}z}}
+\end{equation} 
+Genom att definiera den relativa z-koordinaten $\tilde{z}=z/H$ ges viskositeten som 
+\begin{equation} \nu(z)=\nu_0\left(1 + \tilde{z}\right)\end{equation}
+där. Detta förvandlar Ekman ekvationen till 
+\begin{equation}\frac{\mathrm{d}^2\tau}{\mathrm{d}\tilde{z}^2}=\frac{2i\alpha^2}{\tilde{z}+1}\tau\end{equation}
+där det dimensionslösa talet är $\alpha$ vilket är förhållandet mellan $H$ och Ekmanhöjden 
+\begin{equation}
+  \alpha = \frac{H}{h_\text{EK}(0)} = \sqrt{\frac{f\nu_0}{2}} \bigg/ \frac{\mathrm{d}\nu}{\mathrm{d}z}.
+\end{equation}
 
+Vilket med randvillkoren
+\begin{equation} \tau'(z=0)=-ifU_g \quad \tau(\tilde{z}\to\infty)=0,
+\end{equation}
+ger ett fullständigt lösbart problem. 
 
-Vi ansätter att viskositeten är 
-\begin{equation} \nu(z)=\nu_0 + \nu_1 \frac{z}{H_\text{BL}}\end{equation}
-där viskalar höjden med någon ariträr höjd, men väljer här höjden på skitet $H_\text{BL}$. Definera den relativa z-kordinaten $\tilde{z}=z/H_\text{BL}$ ger 
-\begin{equation} \nu(z)=\nu_1\left(\epsilon + \tilde{z}\right)\end{equation}
-där $\epsilon$ är förhållandet mellan viskositetn vid marken och ökningen av viskositeten från marken till höjden $H\text{BL}$. Dett förvandlar Ekman ekvationen till 
-\begin{equation}\frac{\mathrm{d}^2\tau}{\mathrm{d}\tilde{z}^2}=\frac{2i\varphi_\text{BL}^2}{\tilde{z}+\epsilon}\tau\end{equation}
-där det dimensionlösa talet är $\varphi_\text{BL}$ vilket är förhålandet mellan $H_\text{BL}$ och Ekmanhöjden för viskoiteten vid samma höjd. 
-
-Denna lösning kan delas upp i två scenarion utifrån randvilkoren
-\begin{equation} \tau'(z=0)=-ifU_g \quad \tau(\tilde{z}\to\text{GRÄNS})=0\end{equation}
-
-Den övre gränsen är i det modifierade randvilkoret $\text{GRÄNS}=1$, annars är det $\text{GRÄNS}=\infty$. 
 \newpage
-\subsection*{Om $\text{GRÄNS} = 1$}
+
+\subsection{Analytiska lösningen}
+Vi definierar 
+\begin{equation}X(\tilde z)=2(1+i)\alpha\sqrt{1+\tilde z}
+\end{equation} 
+Och ansätter lösningen 
+\begin{equation}\tau(\tilde z)=C\sqrt{1+\tilde z}K_1(X(\tilde z))\end{equation}
+Med hjälp av randvillkoret vid marken erhålls 
+\begin{equation}C=\frac{(1+i)fU_g}{2\alpha K_0(X_0)}\end{equation}
+Den slutliga lösningen blir därmed 
+\begin{equation}\tau(\tilde z)=\frac{(1+i)fU_g\sqrt{1+\tilde z}}{2\alpha K_0(X_0)}K_1(X(\tilde z))\end{equation}
+
+
+\subsection{Markvinkeln}
+Att bestämma markvinkeln kräver att man tar argumentet av detta, vilket inte är trivialt. därför gör vi detta numeriskt i \autoref{fig:1}. För små värden på $\alpha$ går markvinkeln mot $0^\circ$, medan den för stora värden närmar sig $45^\circ$. 
+
+Markvinkeln bestäms av hur den komplexa stressen $\tau$ roterar med höjden. För små värden på $\alpha$ är den karakteristiska höjdskalan $H$ liten i förhållande till Ekmanhöjden. Med andra ord ökar viskositeten snabbt med höjden, vilket gör att stressen avtar snabbt och rotationen blir liten. 
+
+För stora värden på $\alpha$ är höjdskalan $H$ stor i förhållande till Ekmanhöjden, vilket är detsamma som att viskositeten varierar långsammare över den höjd där stressen avtar. Systemet närmar sig därmed ett fall med konstant viskositet, vilket ger den klassiska Ekmanlösningens markvinkel på $45^\circ$. 
+
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.8\textwidth]{utan_extern_param.png}
+  \caption{Semi-analytisk lösning med enbart en variabel $\alpha = \sqrt{\frac{f\nu_0}{2}} \bigg/ \frac{\mathrm{d}\nu}{\mathrm{d}z}$. }
+  \label{fig:1}
+\end{figure}
+
+\newpage
+
+\section{Lösning med extern parameter}
+Man kan likvärdigt lösa problemet med att introducera en extern höjdskala $H_\text{BL}$ vilket då ger viskositeten som 
+\begin{equation} \nu(z)=\nu_0 + \nu_H \frac{z}{H_\text{BL}}\end{equation}
+där vi här ansätter höjdskalan till höjden på skiktet $H_\text{BL}$. Definiera den relativa z-koordinaten $\tilde{z}=z/H_\text{BL}$ ger 
+\begin{equation} \nu(z)=\nu_H\left(\epsilon + \tilde{z}\right)\end{equation}
+där $\epsilon$ är förhållandet mellan viskositeten vid marken och ökningen av viskositeten från marken till höjden $H\text{BL}$. Det förvandlar Ekman ekvationen till 
+\begin{equation}\frac{\mathrm{d}^2\tau}{\mathrm{d}\tilde{z}^2}=\frac{2i\varphi_\text{BL}^2}{\tilde{z}+\epsilon}\tau\end{equation}
+där det dimensionslösa talet är $\varphi_\text{BL}$ vilket är förhållandet mellan $H_\text{BL}$ och Ekmanhöjden för viskositeten vid samma höjd. 
+
+Styrkan med denna externa parameter är att man kan definiera ett övre randvillkor där viskositeten försvinner, alternativt låta viskositeten öka för alltid. Därav delas denna lösning upp i två scenarion 
+\begin{equation} \tau'(z=0)=-ifU_g \quad \tau(\tilde{z}\to\text{GRÄNS})=0
+\end{equation}
+
+Den övre gränsen är i det modifierade randvillkoret $\text{GRÄNS}=1$, annars är det $\text{GRÄNS}=\infty$. 
+
+\subsection{Om $\text{GRÄNS} = 1$}
 
 Randvillkoren är $\tau'(0)=-ifU_g$ och $\tau(1)=0$. Vi definierar 
 \begin{equation}X(\tilde z)=2(1+i)\varphi_{\mathrm{BL}}\sqrt{\epsilon+\tilde z}, \quad X_0=2(1+i)\varphi_{\mathrm{BL}}\sqrt{\epsilon} \quad X_H=2(1+i)\varphi_{\mathrm{BL}}\sqrt{\epsilon+1}\end{equation} 
 Lösningen kan då skrivas som 
 \begin{equation}\tau(\tilde z)=C\sqrt{\epsilon+\tilde z}\left[I_1(X(\tilde z))K_1(X_H)-K_1(X(\tilde z))I_1(X_H)\right]\end{equation} 
 vilket automatiskt uppfyller $\tau(1)=0$. Genom att använda randvillkoret $\tau'(0)=-ifU_g$ erhålls \begin{equation}C=-\frac{(1+i)fU_g}{2\varphi_{\mathrm{BL}}\left[I_0(X_0)K_1(X_H)+K_0(X_0)I_1(X_H)\right]}\end{equation}
-
 Den slutliga lösningen blir alltså 
 \begin{equation}\tau(\tilde z)=-\frac{(1+i)fU_g\sqrt{\epsilon+\tilde z}}{2\varphi_{\mathrm{BL}}\left[I_0(X_0)K_1(X_H)+K_0(X_0)I_1(X_H)\right]}\left[I_1(X(\tilde z))K_1(X_H)-K_1(X(\tilde z))I_1(X_H)\right]\end{equation}
 
-\subsection*{Om $\text{GRÄNS} = \infty$}
+\subsection{Om $\text{GRÄNS} = \infty$}
 
 Nu använder vi randvillkoren $\tau'(0)=-ifU_g$ och $\lim_{\tilde z\to\infty}\tau(\tilde z)=0$. Eftersom $I_1(X)$ växer exponentiellt medan $K_1(X)$ avtar exponentiellt för stora argument måste lösningen enbart innehålla $K_1$. Vi får därför 
 \begin{equation}\tau(\tilde z)=C\sqrt{\epsilon+\tilde z}K_1(X(\tilde z))\end{equation}
 Med hjälp av randvillkoret vid marken erhålls 
-\begin{equation}C=\frac{(1+i)fU_g}{2\varphi_{\mathrm{BL}}K_0(X_0)}\end{equation}
-Den slutliga lösningen blir därmed 
-\begin{equation}\tau(\tilde z)=\frac{(1+i)fU_g\sqrt{\epsilon+\tilde z}}{2\varphi_{\mathrm{BL}}K_0(X_0)}K_1(X(\tilde z))\end{equation}
+\begin{equation}C=\frac{(1+i)fU_g}{2\varphi_{\mathrm{BL}}K_0(X_0)} \implies
+\tau(\tilde z)=\frac{(1+i)fU_g\sqrt{\epsilon+\tilde z}}{2\varphi_{\mathrm{BL}}K_0(X_0)}K_1(X(\tilde z))
+\end{equation}
 
-I det första fallet tvingas lösningen till noll vid den ändliga höjden $\tilde z=1$, medan den i det andra fallet avtar asymptotiskt mot noll när $\tilde z\to\infty$.
+\subsection{Markvinkeln}
+\autoref{fig:2} är exakt den lösning som visas i manuset, medan \autoref{fig:3} är en kontinuerligt ökande viskositet med samma höjdskala som den med förenklat övre randvillkor. Lyckligtvis ger denna figur, med en extern parameter, samma lösning som den vi såg utan extern parameter i \autoref{fig:1}. 
 
-\subsection*{Markvinkeln}
-Att bestämma markvinkeln kräver att man tar argumentet av detta, vilket inte är trivialt. därför gör vi detta numeriskt. Detta gav följande figurer.
-
-\begin{figure}
+\begin{figure}[H]
   \centering
   \includegraphics[width=0.8\textwidth]{antag_1_randvillkor.png}
+  \caption{Semi-analytisk lösning med variabelerna $\varphi=H/\sqrt{\tfrac{2\nu_0}{f}} \big/ H_\text{BL}$ och $\epsilon=\tfrac{\nu_0}{\nu_H}$ för förenklat övre randvilkor.}
+  \label{fig:2}
 \end{figure}
 
-\begin{figure}
+\begin{figure}[H]
   \centering
   \includegraphics[width=0.8\textwidth]{antag_infty_randvillkor.png}
+  \caption{Semi-analytisk lösning med variabelerna $\varphi=H/\sqrt{\tfrac{2\nu_0}{f}} \big/ H_\text{BL}$ och $\epsilon=\tfrac{\nu_0}{\nu_H}$ för konternuenligt linjärt ökande viskositet.}
+  \label{fig:3}
 \end{figure}
 
 

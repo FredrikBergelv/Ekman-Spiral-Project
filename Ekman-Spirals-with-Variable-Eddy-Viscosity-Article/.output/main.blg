@@ -3,44 +3,75 @@ Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
 The top-level auxiliary file: main.aux
 The style file: plainnat.bst
 Database file #1: Textfiles/References.bib
-You've used 13 entries,
+Warning--I didn't find a database entry for "ekman1905"
+Warning--empty journal in bressan2019
+Warning--empty year in bressan2019
+Warning--empty year in bressan2019
+Warning--empty journal in constantin2021
+Warning--empty year in constantin2021
+Warning--empty year in constantin2021
+Warning--empty journal in dritschel2020
+Warning--empty year in dritschel2020
+Warning--empty year in dritschel2020
+Warning--empty journal in grisogono1995
+Warning--empty year in grisogono1995
+Warning--empty year in grisogono1995
+Warning--empty journal in guan2023
+Warning--empty year in guan2023
+Warning--empty year in guan2023
+Warning--empty journal in Huijnen2022
+Warning--empty year in Huijnen2022
+Warning--empty year in Huijnen2022
+Warning--empty journal in ionescu-kruse2021
+Warning--empty year in ionescu-kruse2021
+Warning--empty year in ionescu-kruse2021
+Warning--empty journal in miles1994
+Warning--empty year in miles1994
+Warning--empty year in miles1994
+Warning--empty journal in virtanen2020
+Warning--empty year in virtanen2020
+Warning--empty year in virtanen2020
+Warning--empty year in wallace2006
+Warning--empty year in wallace2006
+You've used 10 entries,
             2773 wiz_defined-function locations,
-            708 strings with 10333 characters,
-and the built_in function-call counts, 10967 in all, are:
-= -- 876
-> -- 1193
-< -- 11
-+ -- 403
-- -- 390
-* -- 1108
-:= -- 1848
-add.period$ -- 65
-call.type$ -- 13
-change.case$ -- 169
-chr.to.int$ -- 13
-cite$ -- 26
-duplicate$ -- 248
-empty$ -- 484
-format.name$ -- 407
-if$ -- 2133
+            678 strings with 9451 characters,
+and the built_in function-call counts, 10586 in all, are:
+= -- 818
+> -- 1237
+< -- 7
++ -- 415
+- -- 405
+* -- 1139
+:= -- 1779
+add.period$ -- 59
+call.type$ -- 10
+change.case$ -- 165
+chr.to.int$ -- 10
+cite$ -- 49
+duplicate$ -- 204
+empty$ -- 394
+format.name$ -- 419
+if$ -- 2016
 int.to.chr$ -- 1
 int.to.str$ -- 1
 missing$ -- 11
-newline$ -- 98
-num.names$ -- 52
-pop$ -- 311
+newline$ -- 86
+num.names$ -- 40
+pop$ -- 350
 preamble$ -- 1
-purify$ -- 156
+purify$ -- 155
 quote$ -- 0
-skip$ -- 283
+skip$ -- 224
 stack$ -- 0
-substring$ -- 223
-swap$ -- 23
+substring$ -- 232
+swap$ -- 2
 text.length$ -- 1
 text.prefix$ -- 0
 top$ -- 0
-type$ -- 138
-warning$ -- 0
-while$ -- 56
+type$ -- 105
+warning$ -- 29
+while$ -- 47
 width$ -- 0
-write$ -- 225
+write$ -- 175
+(There were 30 warnings)

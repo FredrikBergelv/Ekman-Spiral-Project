@@ -1,110 +1,186 @@
 \section{Result}
-\subsection{Theoretical surface angles}
 
-\subsubsection{The vertical structure of the momentum flux}
-The vertical profiles from the numerical SUBC model can be viewed in \autoref{fig:numerical_SUBC_linear_d_structure}--\ref{fig:numerical_SUBC_parabolic_structure} together with the normalized Ekman height for the different layers. An important note is that when $\varphi_\text{BL}<1$ then the Ekman heights become larger than the boundary layer height $H_\text{BL}$, which is an unphysical scenario. In contrast, if $\varphi_\text{BL}\gg1$, then the Ekman height is much smaller than the layer depth, $h_\text{Ek}\ll H_\text{BL}$, such that the spiral is closer ot the surface as $z\ll H_\text{BL}$. 
-%Another important observation in \autoref{fig:numerical_SUBC_linear_d_structure}--\ref{fig:numerical_SUBC_parabolic_structure} is that for $ \varphi_\text{BL} < 1 $, almost linear profiles are observed. This supports the claim above, when $ \varphi_\text{BL} \ll 1 $, then $ \tau(z) $ in \autoref{eq:MomentumFlux} behaves as a linear function. 
 
-Since the surface wind angle is calculated by comparing the initial change of the viscosity, both the linear increasing and the parabolic models are dependent on the background viscosity $\epsilon$. The effect of varying $\epsilon$ can be observed in \autoref{fig:numerical_SUBC_linear_i_structure}--\ref{fig:numerical_SUBC_parabolic_structure}. However for the linear decreasing model, no major effect could be observed by varying the background viscosity. Thus, a background viscosity of \SI{1e-6}{} was used for this specific model. 
+\subsection{Analytical results}
 
-\begin{figure*}[hbt!]
+
+\subsubsection{The two layer model}
+Using \autoref{eq:2layer_ansatz} the vertical momentum flux in the two-layer model, as shown in \autoref{fig:2layer_structure}. The figure illustrates how the vertical momentum flux varies with altitude for different viscosity ratios and non-dimensional heights, $\varphi$. For an increasing viscosity with height, a larger surface stress in the zonal direction compared to the meridional direction is observed. Conversely, for a smaller upper-layer viscosity, a larger meridional surface stress compared to the zonal surface stress is evident. Observing the interface, $H$, reveals that for larger $\varphi$, the model behaves more like a single-layer model, as the second layer begins at a height where the Ekman spiral has already decayed. Interestingly, smaller values of $\varphi$ yield a larger difference between the zonal and meridional wind stress.
+\begin{figure}[H]
     \centering    
-    \includegraphics[height=0.42\textwidth]{Figures/numerical_SUBC_linear_d_structure.png}
-    \caption{Numerically computed vertical structure for linearly decreasing viscosity. The momentum flux depends on the dimensionless parameter $\varphi_\text{BL}=\tilde h_\text{Ek}^{-1}$. The solution assumed a purely zonal geostrophic flow $U_g=\SI{10}{\meter\per\second}$ and a Coriolis parameter of $f=\SI{1e-4}{\per\second}$.}
-    \label{fig:numerical_SUBC_linear_d_structure}
-\end{figure*}
+    \includegraphics[height=0.42\textwidth]{Figures/2layer_structure.png}
+    \caption{The vertical structure of the momentum flux for the two layer model. The momentum flux depends on the dimensionless parameter $\varphi=H/h_\text{Ek1}$ and the ratio of the viscosities. The corresponding Ekman heights and interface are shown with the vertical momentum flux. The solution assumed a purely zonal geostrophic flow $U_g=\SI{10}{\meter\per\second}$, a Coriolis parameter of $f=\SI{1e-4}{\per\second}$ and an intersection height of $H=\SI{100}{\meter}$. The lower viscosities, derived from $H$ and $\varphi$, are $\nu_1=\SI{2e0}{\meter^2\per\second}$, $\nu_1=\SI{5e-1}{\meter^2\per\second}$, and $\nu_1=\SI{2.22e-1}{\meter^2\per\second}$ in both figures. In the left figure, $\nu_2$ used half the value of the lower viscosities, and in the right figure, it used double of that value.}
+    \label{fig:2layer_structure}
+\end{figure}
 
-\begin{figure*}[hbt!]
+The surface turning angle from \autoref{eq:2layerAngle} can be seen as a function of $\varphi$ in \autoref{fig:2layer_angle}. The solutions for different viscosity ratios are shown, half of which have a higher upper-level viscosity and the other half have a lower upper-level viscosity. The solution convergences towards the classical Ekman value of \ang{45} when $\varphi\gg 1$ for all the viscosity ratios. This can be attributed to the high altitude interface $H$ being above the spiral, which reduces the problem to a one layer model. 
+
+The zero limit is, however, dependent on the viscosity ratio. If the ratio is finite and fixed, the surface angle approaches \ang{45} as $H \rightarrow 0$, again reducing the problem to a one-layer model. But if $\varphi$ is very small while the viscosity ratio varies, the angle approaches \ang{0} if $\nu_2 / \nu_1 \rightarrow \infty$, or an angle of \ang{90} if $\nu_2/\nu_1 \rightarrow 0$. The surface is thus sensitive to the viscosity ratio when $ \varphi $ is small, as the surface angle can be either above or below \ang{45} depending on the viscosity ratio. When $ \varphi \ll 1 $, the solution behaves approximately as a linear function between $0$ and $H$, allowing the jump conditions to determine the surface angle. \autoref{eq:2layer_ansatz} gives
+\begin{equation}
+\left.\frac{\mathrm{d}\tau}{\mathrm{d}z}\right|_{z=H} \approx - \frac{1+i}{h_\text{Ek2}} \tau(H) \implies \frac{H\abs{\tau'(H)}}{\abs{\tau(H)}}\sim\frac{1}{\varphi\gamma},
+\label{eq:tau_H_balance}
+\end{equation}
+which puts a constraint on $\tau(H)$ as $h_\text{Ek2}$ becomes very small or very large. If the viscosity ratio is very small, $\gamma\ll1$, the momentum flux at the interface is very small, due to the small upper Ekman height $h_\text{Ek2}\ll H$ balancing a finite change in momentum flux. Taylor expanding the momentum flux at the interface gives 
+\begin{equation}
+    \tau(H)=\tau(0)+H\tau'(0)+\mathcal{O}\left(H^2\right).
+\end{equation}
+Using \autoref{eq:MomentumFluxBoundaryConditions1} and neglecting the small terms gives 
+\begin{equation}
+    \tau(0)\approx ifU_gH \implies \arg[\tau(0)]\approx\ang{90}. 
+\end{equation}
+Similarly when $ \varphi \ll 1 $ and $\gamma\gg\tfrac{1}{\varphi}$, the change in the momentum flux has to become small, due to large upper Ekman height, $h_\text{Ek2}\gg H$ so that the change becomes small to balance the finite momentum flux (see \autoref{eq:tau_H_balance}). Integrating \autoref{eq:MomentumFlux} gives 
+\begin{equation}
+    \tau'(H)-\tau'(0)= i\frac{fH}{\nu_1}\tau(0)+\mathcal{O}\left(H^2\right) \implies \tau(0)\approx \frac{\nu_1 U_g}{H} \implies \arg[\tau(0)]\approx\ang{0}. 
+\end{equation}
+In the case of weaker upper viscosity the perpendicular angle can be interpreted as the entire rotation occurring at the surface since the viscosity becomes negligible aloft. In the opposite case, a weaker lower viscosity allowing minimal spiralling, since the absence stress cannot force a rotation. 
+%For $\nu_1>\nu_2$ (and $\nu_2>\nu_1$ respectively) the solution will always provide a result greater than \ang{45}, except between the $\varphi\in\left(\tfrac{\pi}{2},\pi\right)$ were a angle slightly below \ang{45} can be observed. 
+
+\begin{figure}[H]
     \centering    
-    \includegraphics[height=0.42\textwidth]{Figures/numerical_SUBC_linear_i_structure.png}
-    \caption{Numerically computed vertical structure for linearly increasing viscosity. The momentum flux depends on the dimensionless parameter $\varphi_\text{BL}=\tilde h_\text{Ek}^{-1}$ and the background viscosity $\epsilon$. The solution assumed a purely zonal geostrophic flow $U_g=\SI{10}{\meter\per\second}$ and a Coriolis parameter of $f=\SI{1e-4}{\per\second}$.}
-    \label{fig:numerical_SUBC_linear_i_structure}
-\end{figure*}
+    \includegraphics[height=0.42\textwidth]{Figures/2layer_angle.png}
+    \caption{The surface angle as a function of the dimensionless layer thickness $\varphi = H/h_\text{Ek1}$ for the two-layer model. Different coloured curves correspond to different layer viscosity ratios. The classical Ekman angle of \ang{45} is shown as a reference. The solution assumed a purely zonal geostrophic flow $U_g=\SI{10}{\meter\per\second}$ and a Coriolis parameter of $f=\SI{1e-4}{\per\second}$.}
+    \label{fig:2layer_angle}
+\end{figure}
 
-\begin{figure*}[hbt!]
+The full vertical spiral of the two-layer model can be obtained by calculating the wind direction at each height. This spiralling compared to the classical Ekman theory can be observed in \autoref{fig:2_layer_angle_structure}. If $\varphi$ is large, then most of the spiral is in the lower layer, and therefore close to the classical Ekman theory. In the other cases it is seen that the angle overshoots in the layer with high viscosity and undershoots in layer with low viscosity compared to the classical solution. 
+
+\begin{figure}[H]
+    \centering    
+    \includegraphics[height=0.42\textwidth]{Figures/2layer_angle_structure.png}
+    \caption{The vertical spiral of the velocities for the two layer model together with the corresponding Ekman heights. The wind direction depends on the dimensionless parameter $\varphi = H/h_\text{Ek1}$. The classical Ekman solution (when $\nu_\text{const}=\nu_1$) is shown as a reference. The solution assumed a purely zonal geostrophic flow $U_g=\SI{10}{\meter\per\second}$, a Coriolis parameter of $f=\SI{1e-4}{\per\second}$ and an intersection height of $H=\SI{100}{\meter}$. The lower viscosities, derived from $H$ and $\varphi$, are $\nu_1=\SI{2e0}{\meter^2\per\second}$, $\nu_1=\SI{5e-1}{\meter^2\per\second}$, and $\nu_1=\SI{2.22e-1}{\meter^2\per\second}$ in both figures. In the left figure, $\nu_2$ used half the value of the lower viscosities, and in the right figure, it used double of that value.}
+    \label{fig:2_layer_angle_structure}
+\end{figure}
+
+Varying $\varphi$ and observing the transport can be seen in \autoref{fig:2layer_transport}. Although the values deviate from the classical ones when $\varphi$ becomes small, the ratio between them stays the same compared to the angles in \autoref{fig:2layer_angle}, that is \ang{90}. When $\varphi\gg1$ the solution approaches the classical transport values. However, when $\varphi\to 0$ the transport magnitude depends on whatever the upper level viscosity is. If $\nu_2\to0$ then the transport becomes negligible, but if $\nu_2\to\infty$ then the transport becomes huge. This makes physical sense since $\varphi\ll1$ means that $H$ is small compared to $h_\text{Ek2}$, leading to a upper level viscosity dominance. 
+
+\begin{figure}[H]
+    \centering    
+    \includegraphics[height=0.42\textwidth]{Figures/2layer_transport.png}
+    \caption{The total transport as a function of the dimensionless layer thickness $\varphi = H/h_\text{Ek1}$ for the two-layer model. Different coloured curves correspond to different layer viscosity ratios. The solution assumed $\nu_1=\SI{0.01}{\meter\squared\per\second}$, a purely zonal geostrophic flow $U_g=\SI{10}{\meter\per\second}$ and a Coriolis parameter of $f=\SI{1e-4}{\per\second}$.}
+    \label{fig:2layer_transport}
+\end{figure}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\subsubsection{The exponential decaying viscosity model}
+
+This solution for the vertical momentum flux in the exponential model, using \autoref{eq:exponetial}, is shown in \autoref{fig:exponential_structure} for different non-dimensional heights, $\varphi_\text{exp}$. For smaller $\varphi_\text{exp}$, the solution is more localized toward the surface, whereas larger $\varphi_\text{exp}$ produces a more extended spiral. This implies that for $\varphi_\text{exp}\gg1$, the viscosity changes very little, causing the spiral to behave as in the one-layer model. In contrast, $\varphi_\text{exp}\ll 1$ indicate a rapid viscosity decrease from the ground.
+
+\begin{figure}[H]
+    \centering    
+    \includegraphics[height=0.42\textwidth]{Figures/exponential_structure.png}
+    \caption{The vertical structure of the momentum flux for exponentially decreasing viscosity together with the corresponding Ekman height and inverse decay rate. The momentum flux depends on the dimensionless parameter $\varphi_\text{exp}=1/k\,h_\text{Ek0}$. The solution assumed a purely zonal geostrophic flow $U_g=\SI{10}{\meter\per\second}$, a Coriolis parameter of $f=\SI{1e-4}{\per\second}$, a decay rate of $k=\SI{1e-02}{\per\meter}$ and initial viscosities of $\nu_0=\SI{12.5}{\per\meter}$, $\nu_0=\SI{0.5}{\per\meter}$ and $\nu_0=\SI{0.03125}{\per\meter}$. }
+    \label{fig:exponential_structure}
+\end{figure}
+
+The surface turning angle as in \autoref{eq:ExponetialAngle} is plotted in \autoref{fig:exponential_angle}. As this model only provides scenarios where the viscosity decreases from the ground, all angels are greater then the reference angle of \ang{45} (as predicted by the two layer model). One can observe a similar limit as in \autoref{fig:2layer_angle} when $\varphi_\text{exp}\rightarrow 0$ for $\nu_2=0$, as \autoref{eq:ExponetialAngle} also approaches \ang{90}. The same limit is also true for $\varphi_\text{exp}\to 1$, which gives $\theta\rightarrow\ang{45}$, although this exponential solution converges slightly slower. 
+
+The opposite case when $\varphi_\text{exp}\ll1$ allows for Taylor expansion of $\tau(z)$ about $z=0$ as
+\begin{subequations}
+    \begin{align}
+    \tau(z) &\approx \tau_0+ \tau'(0)z+ \tau''(0)\frac{z^2}{2} \\
+    &\approx \tau_0 -\underbrace{iU_gz}_\text{linear} + \underbrace{\frac{\tau_0i}{h_\text{Ek0}^2}z^2}_\text{curvature}. \\
+    \end{align}
+\end{subequations}
+Comparing the curvature term with $\tau_0$ gives a linear region of $\sim h_\text{Ek0}$ when $\varphi\ll1$. However, at $z\sim h_\text{Ek0}$, the momentum flux is approximately zero $\tau\approx0$ according to Ekman theory. Thus the surface momentum flux has to be imaginary to the leading order to fulfil the vanishing upper boundary condition, providing a perpendicular surface angle of \ang{90} when $\varphi_\text{exp}\to 0$. 
+
+\begin{figure}[H]
+    \centering    
+    \includegraphics[height=0.42\textwidth]{Figures/exponential_angle.png}
+    \caption{Surface angle for the exponentially decaying viscosity model as a function of the dimensionless parameter $\varphi_\text{exp}=H/h_\text{Ek0}$. The solution assumed a purely zonal geostrophic flow $U_g=\SI{10}{\meter\per\second}$, a Coriolis parameter of $f=\SI{1e-4}{\per\second}$. }
+    \label{fig:exponential_angle}
+\end{figure}
+
+The wind directions of the exponential model is shown in \autoref{fig:exponential_structure}, compared to the classical Ekman theory. The angles are higher than the classical solution at the surface but decreases more rapidly with height, following the logic presented in the two-layer model.
+
+\begin{figure}[H]
+    \centering    
+    \includegraphics[height=0.42\textwidth]{Figures/exponential_angle_structure.png}
+    \caption{The vertical spiral for the exponentially decreasing viscosity model together with the Ekman height and the inverse decay rate. The wind direction depends on the dimensionless parameter $\varphi_\text{exp}=1/k\,h_\text{Ek0}$. The classical Ekman solution (for $\nu_0$) is shown as a reference. The solution assumed a purely zonal geostrophic flow $U_g=\SI{10}{\meter\per\second}$, a Coriolis parameter of $f=\SI{1e-4}{\per\second}$, a decay rate of $k=\SI{1e-02}{\per\meter}$ and initial viscosities of $\nu_0=\SI{12.5}{\per\meter}$, $\nu_0=\SI{0.5}{\per\meter}$ and $\nu_0=\SI{0.03125}{\per\meter}$. }
+    \label{fig:exponential_angle_structure}
+\end{figure}
+
+Varying $\varphi_\text{exp}$ and observing the transport can be seen in \autoref{fig:exponentia_transport}, presenting similar result to the 2-layer model. When $\varphi\gg1$, then the transport converges towards finite values, while when $\varphi\to 0$ then transport becomes huge. Again the angle for the transport subtracted by the angles in \autoref{fig:exponential_angle} gives \ang{90}. 
+
+\begin{figure}[H]
+    \centering    
+    \includegraphics[height=0.42\textwidth]{Figures/exponential_transport.png}
+    \caption{The total transport as a function of the dimensionless layer thickness $\varphi_\text{exp} = 1/k\,h_\text{Ek0}$ for the exponential model. The solution assumed a purely zonal geostrophic flow $U_g=\SI{10}{\meter\per\second}$, a Coriolis parameter of $f=\SI{1e-4}{\per\second}$ and $k=\SI{0.1}{\per\meter}$. }
+    \label{fig:exponentia_transport}
+\end{figure}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsubsection{The linear increasing viscosity}
+
+Att bestämma markvinkeln kräver att man tar argumentet av detta, vilket inte är trivialt. därför gör vi detta numeriskt i \autoref{fig:1}. För små värden på $\alpha$ går markvinkeln mot $0^\circ$, medan den för stora värden närmar sig $45^\circ$. 
+
+Markvinkeln bestäms av hur den komplexa stressen $\tau$ roterar med höjden. För små värden på $\alpha$ är den karakteristiska höjdskalan $H$ liten i förhållande till Ekmanhöjden. Med andra ord ökar viskositeten snabbt med höjden, vilket gör att stressen avtar snabbt och rotationen blir liten. 
+
+För stora värden på $\alpha$ är höjdskalan $H$ stor i förhållande till Ekmanhöjden, vilket är detsamma som att viskositeten varierar långsammare över den höjd där stressen avtar. Systemet närmar sig därmed ett fall med konstant viskositet, vilket ger den klassiska Ekmanlösningens markvinkel på $45^\circ$.
+
+\begin{figure}[H]
+    \centering    
+    \includegraphics[height=0.42\textwidth]{Figures/linear_structure.png}
+    \caption{The vertical structure of the momentum flux for linearly increasing viscosity together with the corresponding Ekman heights. The momentum flux depends on the dimensionless parameter $\varphi_\text{lin}=\sqrt{\tfrac{f\nu_0}{2}} \bigg/ \tfrac{\mathrm{d}\nu}{\mathrm{d}z}$. The solution assumed a purely zonal geostrophic flow $U_g=\SI{10}{\meter\per\second}$, a Coriolis parameter of $f=\SI{1e-4}{\per\second}$ and a viscosity gradient of $\tfrac{\mathrm{d}\nu}{\mathrm{d}z}=\SI{0.01}{\meter\per\second}$. The initial viscosities corresponding to $\varphi_\text{lin}=0.5$, $1.0$ and $1.5$ are $\nu_0=\SI{0.5}{\meter\squared\per\second}$, $\nu_0=\SI{2}{\meter\squared\per\second}$ and $\nu_0=\SI{4.5}{\meter\squared\per\second}$, respectively.}
+    \label{fig:linear_structure}
+\end{figure}
+
+\begin{figure}[H]
+    \centering    
+    \includegraphics[height=0.42\textwidth]{Figures/linear_angle.png}
+    \caption{The surface angle for the linearly increasing viscosity model as a function of the dimensionless parameter $\varphi_\text{lin}=\sqrt{\tfrac{f\nu_0}{2}} \bigg/ \tfrac{\mathrm{d}\nu}{\mathrm{d}z}$. The solution assumed a purely zonal geostrophic flow $U_g=\SI{10}{\meter\per\second}$ and a Coriolis parameter of $f=\SI{1e-4}{\per\second}$.}
+    \label{fig:linear_angle}
+\end{figure}
+
+\begin{figure}[H]
+    \centering    
+    \includegraphics[height=0.42\textwidth]{Figures/linear_angle_structure.png}
+    \caption{The vertical spiral for the linearly increasing viscosity model together with the corresponding Ekman heights. The wind direction depends on the dimensionless parameter $\varphi_\text{lin}=\sqrt{\tfrac{f\nu_0}{2}} \bigg/ \tfrac{\mathrm{d}\nu}{\mathrm{d}z}$. The classical Ekman solution, with constant viscosity $\nu=\nu_0$, is shown as a reference. The solution assumed a purely zonal geostrophic flow $U_g=\SI{10}{\meter\per\second}$, a Coriolis parameter of $f=\SI{1e-4}{\per\second}$ and a viscosity gradient of $\tfrac{\mathrm{d}\nu}{\mathrm{d}z}=\SI{0.01}{\meter\per\second}$.}
+    \label{fig:linear_angle_structure}
+\end{figure}
+
+\begin{figure}[H]
+    \centering    
+    \includegraphics[height=0.42\textwidth]{Figures/linear_transport.png}
+    \caption{The total Ekman transport as a function of the dimensionless parameter $\varphi_\text{lin}=\sqrt{\tfrac{f\nu_0}{2}} \bigg/ \tfrac{\mathrm{d}\nu}{\mathrm{d}z}$ for the linearly increasing viscosity model. The solution assumed a purely zonal geostrophic flow $U_g=\SI{10}{\meter\per\second}$, a Coriolis parameter of $f=\SI{1e-4}{\per\second}$ and a viscosity gradient of $\tfrac{\mathrm{d}\nu}{\mathrm{d}z}=\SI{0.01}{\meter\per\second}$.}
+    \label{fig:linear_transport}
+\end{figure}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\subsubsection{The numerical parabolic viscosity model using the simplified upper boundary condition}
+
+The vertical profiles from the numerical SUBC model can be viewed in \autoref{fig:numerical_SUBC_parabolic_structure} together with the normalized Ekman height for the different layers. An important note is that when $\varphi_\text{BL}<1$ then the Ekman heights become larger than the boundary layer height $H_\text{BL}$, which is an unphysical scenario. In contrast, if $\varphi_\text{BL}\gg1$, then the Ekman height is much smaller than the layer depth, $h_\text{Ek}\ll H_\text{BL}$, such that the spiral is closer to the surface as $z\ll H_\text{BL}$.
+
+Since the surface wind angle is calculated by comparing the initial change of the viscosity, the parabolic model is dependent on the background viscosity $\epsilon$. The effect of varying $\epsilon$ can be observed in \autoref{fig:numerical_SUBC_parabolic_structure}.
+
+\begin{figure}[H]
     \centering    
     \includegraphics[height=0.42\textwidth]{Figures/numerical_SUBC_parabolic_structure.png}
-    \caption{Numerically computed vertical structure for parabolic viscosity. The momentum flux depends on the dimensionless parameter $\varphi_\text{BL}=\tilde h_\text{Ek}^{-1}$ and the background viscosity $\epsilon$. The solution assumed a purely zonal geostrophic flow $U_g=\SI{10}{\meter\per\second}$ and a Coriolis parameter of $f=\SI{1e-4}{\per\second}$. }
+    \caption{Numerically computed vertical structure for parabolic viscosity. The momentum flux depends on the dimensionless parameter $\varphi_\text{BL}=\tilde h_\text{Ek}^{-1}$ and the background viscosity $\epsilon$. The solution assumed a purely zonal geostrophic flow $U_g=\SI{10}{\meter\per\second}$ and a Coriolis parameter of $f=\SI{1e-4}{\per\second}$.}
     \label{fig:numerical_SUBC_parabolic_structure}
-\end{figure*}
+\end{figure}
 
-\subsubsection{The surface angles}
+\autoref{fig:numerical_SUBC_parabolic_angle} shows the surface angles from the numerical SUBC model. The surface angle transitions from $\ang{90}$ to $\ang{45}$ as $\varphi_\text{BL}$ increases. The linear behaviour of $\tau(z)$ when $\varphi_\text{BL}\ll1$ yields a surface angle of $\ang{90}$, while the more constant viscosity when $\varphi_\text{BL}\gg1$ yields a surface angle of $\ang{45}$. Thus, in the unphysical limit when $\varphi_\text{BL}\to 0$ the Ekman height becomes infinitely larger than $H_\text{BL}$ providing a 1.5 layer-like solution which has the limit of $\ang{90}$ and when $\varphi_\text{BL}\to \infty$ the maximum value of the profile decreases, providing a smaller change with altitude, and a more constant-like viscosity with a classical angle of $\ang{45}$.
 
-\autoref{fig:numerical_SUBC_linear_d_angle}--\ref{fig:numerical_SUBC_parabolic_angle} show the surface angles from the numerical SUBC models. Similarities between these models, the decreasing two-layer model, and the exponentially decaying model can be observed. They all have a lower limit of \ang{90} and an upper limit of \ang{45}. The reason for the similarly between the the increasing two layer model, is that the SUBC model is based on the decreasing two layer model, as $\nu=0$ above the height $H_\text{BL}$. Again the linear behaviour of $\tau(z)$ when $\varphi_\text{BL}\ll1$ yields a surface angle of \ang{90}, while the more constant viscosity when $\varphi_\text{BL}\gg1$ yields a surface angle of \ang{45}. Thus, in the unphysical limit when $\varphi_\text{BL}\to 0$ the Ekman height becomes infinitely larger then $H_\text{BL}$ providing a 1.5 layer like solution which has the the limit of \ang{90} and when $\varphi_\text{BL}\to \infty$ the maximum value of the profile decreases, providing a smaller change with altitude, and a more constant like viscosity with a classical angle of \ang{45}. 
+The SUBC model with a parabolic viscosity profile gave \autoref{fig:numerical_SUBC_parabolic_angle}. Since the viscosity jump from the surface is what determines the surface angle, the parabolic decrease aloft has no dramatic effect on the surface angle. 
 
-The result from the linearly decreasing SUBC model is shown in \autoref{fig:numerical_SUBC_linear_d_angle}, where the values smoothly transition from $\ang{90}\rightarrow\ang{45}$ as $\varphi_\text{BL}$ increases. This plot resembles the exponential decaying model seen in \autoref{fig:exponential_angle} and  the 1.5 model as seen in \autoref{fig:2layer_angle}. Again, all angles are larger then the reference angle of \ang{45}. 
-
-\begin{figure*}[hbt!]
-    \centering    
-    \includegraphics[height=0.42\textwidth]{Figures/numerical_SUBC_linear_d_angle.png}
-    \caption{Numerically computed surface angles for decreasing viscosity profiles in the SUBC model. The angles are dependent on the dimensionless parameter $\varphi_\text{BL}=\tilde h_\text{Ek}^{-1}$. }
-    \label{fig:numerical_SUBC_linear_d_angle}
-\end{figure*}
-
-For the linearly increasing viscosity in \autoref{fig:numerical_SUBC_linear_i_angle} a different result can be seen. The upper limit is again located at \ang{45}, but at very large non-dimensional heights. For smaller background viscosities the limit occurs at many magnitudes higher then for the previous models due to a much larger $1/{\tilde\nu_\uparrow}$-factors.  
-
-The curve obtains values smaller then \ang{45} outside of the limits discussed above. Since the lower limit is an inherent property of the SUBC model and the upper limit is well understood, makes the interior more interesting. The surface wind angle is smaller then \ang{45} since a larger viscosity at a higher altitude means that the rotation of the wind is smaller near the surface and greater aloft. This forces the surface angles to become less then \ang{45}. This can be compared to the two-layer model with a small lower viscosity $\nu_1$ and small interface height $H_\text{BL}$. Observing \autoref{fig:2layer_angle}, one can see that this scenario also yielded angles smaller than \ang{45}, like in this figure.
-
-Another interesting observation is that, away from the limits, she surface wind angle is more sensitive to the background viscosity than to the non-dimensional height. If the background viscosity is much smaller then the maximal viscosity then a smaller $\epsilon$ gives a huge $1/{\tilde\nu_\uparrow}$ jump from the surface. In the theoretical limit when $\epsilon\to0$, the initial jump would be infinite, and the surface angle would be zero. 
-
-\begin{figure*}[hbt!]
-    \centering    
-    \includegraphics[height=0.42\textwidth]{Figures/numerical_SUBC_linear_i_angle_broken.png}
-    \caption{Numerically computed surface angles for linearly increasing. The angles are dependent on the dimensionless parameter $\varphi_\text{BL}=\tilde h_\text{Ek}^{-1}$ and the background viscosity $\epsilon$. }
-    \label{fig:numerical_SUBC_linear_i_angle}
-\end{figure*}
-
-The SUBC model with a parabolic viscosity profile gave \autoref{fig:numerical_SUBC_parabolic_angle}. Very similar behaviour to the increasing viscosity profile in \autoref{fig:numerical_SUBC_linear_i_angle} can be observed. Since the viscosity jump from the surface is what determines the surface angle, the parabolic decrees aloft has no dramatic effect on the surface angle. The two models differ slightly in that the parabolic curves cross the \ang{45} later than the linearly increasing curves. 
-
-\begin{figure*}[hbt!]
+\begin{figure}[H]
     \centering    
     \includegraphics[height=0.42\textwidth]{Figures/numerical_SUBC_parabolic_angle_broken.png}
-    \caption{Numerically computed surface angles for a parabolic viscosity profile in the SUBC model. The values are dependent on the dimensionless parameter $\varphi_\text{BL}=\tilde h_\text{Ek}^{-1}$ and the background viscosity $\epsilon$. }
+    \caption{Numerically computed surface angles for a parabolic viscosity profile in the SUBC model. The values are dependent on the dimensionless parameter $\varphi_\text{BL}=\tilde h_\text{Ek}^{-1}$ and the background viscosity $\epsilon$.}
     \label{fig:numerical_SUBC_parabolic_angle}
-\end{figure*}
+\end{figure}
 
-\subsubsection{The Ekman transport}
-Computing the transport with the surface vertical momentum flux as \autoref{eq:Transport} yielded exactly the same shapes as seen in \autoref{fig:numerical_SUBC_linear_d_angle}--\ref{fig:numerical_SUBC_parabolic_angle}, but centred around \ang{135} rather then \ang{45}, thus a difference of \ang{90} like in the classical Ekman theory. The transport values in \autoref{fig:numerical_SUBC_linear_d_transport}--\ref{fig:numerical_SUBC_parabolic_transport} show similar behaviour with maximum zonal transport for the unphysical scenario when $\varphi_\text{BL}\to0$ and maximal meridional transport between $\varphi_\text{BL}\in(0,1)$. 
+Computing the transport with the surface vertical momentum flux as \autoref{eq:Transport} yielded exactly the same shapes as seen in \autoref{fig:numerical_SUBC_parabolic_angle}, but centred around $\ang{135}$ rather than $\ang{45}$, thus a difference of $\ang{90}$ like in the classical Ekman theory. The transport values in \autoref{fig:numerical_SUBC_parabolic_transport} show similar behaviour with maximum zonal transport for the unphysical scenario when $\varphi_\text{BL}\to0$ and maximal meridional transport between $\varphi_\text{BL}\in(0,1)$.
 
-\begin{figure*}[hbt!]
-    \centering    
-    \includegraphics[height=0.42\textwidth]{Figures/numerical_SUBC_linear_d_transport.png}
-    \caption{Numerically computed surface angles for a linear decreasing viscosity profile in the SUBC model. The values are dependent on the dimensionless parameter $\varphi_\text{BL}=\tilde h_\text{Ek}^{-1}$. }
-    \label{fig:numerical_SUBC_linear_d_transport}
-\end{figure*}
-
-\begin{figure*}[hbt!]
-    \centering    
-    \includegraphics[height=0.42\textwidth]{Figures/numerical_SUBC_linear_i_transport_broken.png}
-    \caption{Numerically computed Ekman transport for a linear increasing viscosity profile in the SUBC model. The values are dependent on the dimensionless parameter $\varphi_\text{BL}=\tilde h_\text{Ek}^{-1}$ and the background viscosity $\epsilon$. }
-    \label{fig:numerical_SUBC_linear_i_transport}
-\end{figure*}
-
-\begin{figure*}[hbt!]
+\begin{figure}[H]
     \centering    
     \includegraphics[height=0.42\textwidth]{Figures/numerical_SUBC_parabolic_transport_broken.png}
-    \caption{Numerically computed Ekman transport for a parabolic viscosity profile in the SUBC model. The angles are dependent on the dimensionless parameter $\varphi_\text{BL}=\tilde h_\text{Ek}^{-1}$ and the background viscosity $\epsilon$. }
+    \caption{Numerically computed Ekman transport for a parabolic viscosity profile in the SUBC model. The values are dependent on the dimensionless parameter $\varphi_\text{BL}=\tilde h_\text{Ek}^{-1}$ and the background viscosity $\epsilon$.}
     \label{fig:numerical_SUBC_parabolic_transport}
-\end{figure*}
-
-\subsection{ERA5 surface angles}
-\SI{14346}{} data points were fit for analysis from the ERA5 dataset. These surface wind angles, due to the presence of a jet stream for non-mountainous land points in the northern midlatitudes, are shown in \autoref{fig:ERA5_angles}. The geographical spread of the data points can be observed in \autoref{fig:ERA5_angle_map}, while \autoref{fig:ERA5_angle_histogram} shows the probability distribution. \autoref{fig:ERA5_angle_histogram} shows a wide range of surface angles, but with a clear peak between \ang{0}--\ang{60}. Comparing this peak with the reference value of \ang{45} shows that a clear majority of the surface angles are smaller than the reference, although a minority can be observed to be greater than the reference angle. The larger spread between -\ang{180} to \ang{180} may arise from other mereological processes, such as the presence of a semi-permanent high- and low-pressure system, causing surface winds. Due to the smoothness of these values, these can be dismissed as outliers and the focus can lie on the peak between \ang{0} to \ang{60}.
-
-\begin{figure*}[hbt!]
-    \centering
-    \begin{subfigure}{\textwidth}
-        \centering
-        \includegraphics[height=0.42\textwidth]{Figures/ERA5_angle_map.png}
-        \caption{Mean surface wind angle over non-mountainous land points.}
-        \label{fig:ERA5_angle_map}
-    \end{subfigure}
-    \vspace{0.5cm}
-    \begin{subfigure}{\textwidth}
-        \centering
-        \includegraphics[height=0.42\textwidth]{Figures/ERA5_angle_histogram.png}
-        \caption{Distribution of the mean surface wind angles. The peak is highlighted in orange.}
-        \label{fig:ERA5_angle_histogram}
-    \end{subfigure}
-    \caption{Statistical analysis of the surface wind angles from ERA5 for non-mountainous land points located under a jet stream.}
-    \label{fig:ERA5_angles}
-\end{figure*}
+\end{figure}

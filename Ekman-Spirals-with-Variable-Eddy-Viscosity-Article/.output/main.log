@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2024.11.25)  21 SEP 2026 20:01
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2024.11.25)  20 DEC 2026 15:32
 entering extended mode
  \write18 enabled.
  file:line:error style messages enabled.
@@ -1016,7 +1016,7 @@ File: translations-basic-dictionary-english.trsl (english translation file `tran
 Package translations Info: loading dictionary `translations-basic-dictionary' for `english'. on input line 13.
 \c@lstlisting=\count418
  (./Other/Title.tex
-<Figures/logo_MISU_EN.pdf, id=91, 590.76207pt x 629.01883pt>
+<Figures/logo_MISU_EN.pdf, id=95, 590.76207pt x 629.01883pt>
 File: Figures/logo_MISU_EN.pdf Graphic file (type pdf)
 <use Figures/logo_MISU_EN.pdf>
 Package pdftex.def Info: Figures/logo_MISU_EN.pdf  used on input line 40.
@@ -1048,133 +1048,138 @@ pdfTeX warning (ext4): destination with the same identifier (name{page.1}) has b
 <to be read again> 
                    \relax 
 l.36 \newpage}{}}{}
-                    [1] (./Textfiles/1.Background.tex) (./Textfiles/2.Theory.tex [2{/usr/share/texmf/fonts/enc/dvips/cm-super/cm-super-ts1.enc}] [3]
-<Figures/2layer_structure.png, id=237, 794.97pt x 361.35pt>
+                    [1] (./Textfiles/1.Background.tex
+
+Package natbib Warning: Citation `ekman1905' on page 2 undefined on input line 2.
+
+
+Package natbib Warning: Citation `ekman1905' on page 2 undefined on input line 2.
+
+
+Package natbib Warning: Citation `ekman1905' on page 2 undefined on input line 2.
+
+) (./Textfiles/2.Theory.tex [2{/usr/share/texmf/fonts/enc/dvips/cm-super/cm-super-ts1.enc}] [3]
+
+Package natbib Warning: Citation `ekman1905' on page 4 undefined on input line 87.
+
+[4] [5] [6]) (./Textfiles/3.Methodology.tex [7]) (./Textfiles/4.Results.tex
+<Figures/2layer_structure.png, id=324, 794.97pt x 361.35pt>
 File: Figures/2layer_structure.png Graphic file (type png)
 <use Figures/2layer_structure.png>
-Package pdftex.def Info: Figures/2layer_structure.png  used on input line 133.
+Package pdftex.def Info: Figures/2layer_structure.png  used on input line 11.
 (pdftex.def)             Requested size: 420.64067pt x 191.20169pt.
- [4] [5 <./Figures/2layer_structure.png>]
-<Figures/2layer_angle.png, id=289, 722.7pt x 361.35pt>
+ [8 <./Figures/2layer_structure.png>]
+<Figures/2layer_angle.png, id=349, 722.7pt x 361.35pt>
 File: Figures/2layer_angle.png Graphic file (type png)
 <use Figures/2layer_angle.png>
-Package pdftex.def Info: Figures/2layer_angle.png  used on input line 173.
+Package pdftex.def Info: Figures/2layer_angle.png  used on input line 40.
 (pdftex.def)             Requested size: 382.4006pt x 191.20169pt.
-<Figures/2layer_angle_structure.png, id=291, 794.97pt x 361.35pt>
+ [9 <./Figures/2layer_angle.png>]
+<Figures/2layer_angle_structure.png, id=362, 794.97pt x 361.35pt>
 File: Figures/2layer_angle_structure.png Graphic file (type png)
 <use Figures/2layer_angle_structure.png>
-Package pdftex.def Info: Figures/2layer_angle_structure.png  used on input line 182.
+Package pdftex.def Info: Figures/2layer_angle_structure.png  used on input line 49.
 (pdftex.def)             Requested size: 420.64067pt x 191.20169pt.
-<Figures/2layer_transport.png, id=296, 722.7pt x 361.35pt>
+<Figures/2layer_transport.png, id=365, 722.7pt x 361.35pt>
 File: Figures/2layer_transport.png Graphic file (type png)
 <use Figures/2layer_transport.png>
-Package pdftex.def Info: Figures/2layer_transport.png  used on input line 191.
+Package pdftex.def Info: Figures/2layer_transport.png  used on input line 58.
 (pdftex.def)             Requested size: 382.4006pt x 191.20169pt.
- [6 <./Figures/2layer_angle.png>] [7 <./Figures/2layer_angle_structure.png> <./Figures/2layer_transport.png>]
-<Figures/exponential_structure.png, id=326, 433.62pt x 361.35pt>
+ [10 <./Figures/2layer_angle_structure.png> <./Figures/2layer_transport.png>]
+<Figures/exponential_structure.png, id=375, 433.62pt x 361.35pt>
 File: Figures/exponential_structure.png Graphic file (type png)
 <use Figures/exponential_structure.png>
-Package pdftex.def Info: Figures/exponential_structure.png  used on input line 224.
+Package pdftex.def Info: Figures/exponential_structure.png  used on input line 72.
 (pdftex.def)             Requested size: 229.44037pt x 191.20169pt.
- [8 <./Figures/exponential_structure.png>]
-<Figures/exponential_angle.png, id=346, 578.16pt x 361.35pt>
+<Figures/exponential_angle.png, id=380, 578.16pt x 361.35pt>
 File: Figures/exponential_angle.png Graphic file (type png)
 <use Figures/exponential_angle.png>
-Package pdftex.def Info: Figures/exponential_angle.png  used on input line 247.
+Package pdftex.def Info: Figures/exponential_angle.png  used on input line 90.
 (pdftex.def)             Requested size: 305.92049pt x 191.20169pt.
-<Figures/exponential_angle_structure.png, id=350, 433.62pt x 361.35pt>
+ [11 <./Figures/exponential_structure.png>]
+<Figures/exponential_angle_structure.png, id=393, 433.62pt x 361.35pt>
 File: Figures/exponential_angle_structure.png Graphic file (type png)
 <use Figures/exponential_angle_structure.png>
-Package pdftex.def Info: Figures/exponential_angle_structure.png  used on input line 256.
+Package pdftex.def Info: Figures/exponential_angle_structure.png  used on input line 99.
 (pdftex.def)             Requested size: 229.44037pt x 191.20169pt.
-<Figures/exponential_transport.png, id=355, 578.16pt x 361.35pt>
+<Figures/exponential_transport.png, id=396, 578.16pt x 361.35pt>
 File: Figures/exponential_transport.png Graphic file (type png)
 <use Figures/exponential_transport.png>
-Package pdftex.def Info: Figures/exponential_transport.png  used on input line 265.
+Package pdftex.def Info: Figures/exponential_transport.png  used on input line 108.
 (pdftex.def)             Requested size: 305.92049pt x 191.20169pt.
- [9 <./Figures/exponential_angle.png> <./Figures/exponential_angle_structure.png>] [10 <./Figures/exponential_transport.png>]) (./Textfiles/3.Methodology.tex [11]) (./Textfiles/4.Results.tex [12]
-<Figures/numerical_SUBC_linear_d_structure.png, id=436, 433.62pt x 361.35pt>
-File: Figures/numerical_SUBC_linear_d_structure.png Graphic file (type png)
-<use Figures/numerical_SUBC_linear_d_structure.png>
-Package pdftex.def Info: Figures/numerical_SUBC_linear_d_structure.png  used on input line 12.
+ [12 <./Figures/exponential_angle.png> <./Figures/exponential_angle_structure.png>]
+
+LaTeX Warning: Reference `fig:1' on page 13 undefined on input line 117.
+
+<Figures/linear_structure.png, id=406, 433.62pt x 361.35pt>
+File: Figures/linear_structure.png Graphic file (type png)
+<use Figures/linear_structure.png>
+Package pdftex.def Info: Figures/linear_structure.png  used on input line 125.
 (pdftex.def)             Requested size: 229.44037pt x 191.20169pt.
-<Figures/numerical_SUBC_linear_i_structure.png, id=437, 794.97pt x 361.35pt>
-File: Figures/numerical_SUBC_linear_i_structure.png Graphic file (type png)
-<use Figures/numerical_SUBC_linear_i_structure.png>
-Package pdftex.def Info: Figures/numerical_SUBC_linear_i_structure.png  used on input line 19.
-(pdftex.def)             Requested size: 420.64067pt x 191.20169pt.
-<Figures/numerical_SUBC_parabolic_structure.png, id=438, 794.97pt x 361.35pt>
+<Figures/linear_angle.png, id=407, 578.16pt x 361.35pt>
+File: Figures/linear_angle.png Graphic file (type png)
+<use Figures/linear_angle.png>
+Package pdftex.def Info: Figures/linear_angle.png  used on input line 132.
+(pdftex.def)             Requested size: 305.92049pt x 191.20169pt.
+[13 <./Figures/exponential_transport.png> <./Figures/linear_structure.png>]
+<Figures/linear_angle_structure.png, id=416, 433.62pt x 361.35pt>
+File: Figures/linear_angle_structure.png Graphic file (type png)
+<use Figures/linear_angle_structure.png>
+Package pdftex.def Info: Figures/linear_angle_structure.png  used on input line 139.
+(pdftex.def)             Requested size: 229.44037pt x 191.20169pt.
+<Figures/linear_transport.png, id=417, 578.16pt x 361.35pt>
+File: Figures/linear_transport.png Graphic file (type png)
+<use Figures/linear_transport.png>
+Package pdftex.def Info: Figures/linear_transport.png  used on input line 146.
+(pdftex.def)             Requested size: 305.92049pt x 191.20169pt.
+ [14 <./Figures/linear_angle.png> <./Figures/linear_angle_structure.png>]
+<Figures/numerical_SUBC_parabolic_structure.png, id=429, 794.97pt x 361.35pt>
 File: Figures/numerical_SUBC_parabolic_structure.png Graphic file (type png)
 <use Figures/numerical_SUBC_parabolic_structure.png>
-Package pdftex.def Info: Figures/numerical_SUBC_parabolic_structure.png  used on input line 26.
+Package pdftex.def Info: Figures/numerical_SUBC_parabolic_structure.png  used on input line 163.
 (pdftex.def)             Requested size: 420.64067pt x 191.20169pt.
- [13 <./Figures/numerical_SUBC_linear_d_structure.png> <./Figures/numerical_SUBC_linear_i_structure.png>]
-<Figures/numerical_SUBC_linear_d_angle.png, id=453, 578.16pt x 361.35pt>
-File: Figures/numerical_SUBC_linear_d_angle.png Graphic file (type png)
-<use Figures/numerical_SUBC_linear_d_angle.png>
-Package pdftex.def Info: Figures/numerical_SUBC_linear_d_angle.png  used on input line 39.
-(pdftex.def)             Requested size: 305.92049pt x 191.20169pt.
- [14 <./Figures/numerical_SUBC_parabolic_structure.png> <./Figures/numerical_SUBC_linear_d_angle.png>]
-<Figures/numerical_SUBC_linear_i_angle_broken.png, id=463, 721.61595pt x 360.26595pt>
-File: Figures/numerical_SUBC_linear_i_angle_broken.png Graphic file (type png)
-<use Figures/numerical_SUBC_linear_i_angle_broken.png>
-Package pdftex.def Info: Figures/numerical_SUBC_linear_i_angle_broken.png  used on input line 52.
-(pdftex.def)             Requested size: 382.99417pt x 191.20169pt.
-<Figures/numerical_SUBC_parabolic_angle_broken.png, id=466, 721.61595pt x 360.26595pt>
+ [15 <./Figures/linear_transport.png> <./Figures/numerical_SUBC_parabolic_structure.png>]
+<Figures/numerical_SUBC_parabolic_angle_broken.png, id=441, 721.61595pt x 360.26595pt>
 File: Figures/numerical_SUBC_parabolic_angle_broken.png Graphic file (type png)
 <use Figures/numerical_SUBC_parabolic_angle_broken.png>
-Package pdftex.def Info: Figures/numerical_SUBC_parabolic_angle_broken.png  used on input line 61.
+Package pdftex.def Info: Figures/numerical_SUBC_parabolic_angle_broken.png  used on input line 174.
 (pdftex.def)             Requested size: 382.99417pt x 191.20169pt.
- [15 <./Figures/numerical_SUBC_linear_i_angle_broken.png> <./Figures/numerical_SUBC_parabolic_angle_broken.png>]
-<Figures/numerical_SUBC_linear_d_transport.png, id=478, 578.16pt x 361.35pt>
-File: Figures/numerical_SUBC_linear_d_transport.png Graphic file (type png)
-<use Figures/numerical_SUBC_linear_d_transport.png>
-Package pdftex.def Info: Figures/numerical_SUBC_linear_d_transport.png  used on input line 71.
-(pdftex.def)             Requested size: 305.92049pt x 191.20169pt.
-<Figures/numerical_SUBC_linear_i_transport_broken.png, id=479, 741.67087pt x 360.26595pt>
-File: Figures/numerical_SUBC_linear_i_transport_broken.png Graphic file (type png)
-<use Figures/numerical_SUBC_linear_i_transport_broken.png>
-Package pdftex.def Info: Figures/numerical_SUBC_linear_i_transport_broken.png  used on input line 78.
-(pdftex.def)             Requested size: 393.63821pt x 191.20169pt.
-<Figures/numerical_SUBC_parabolic_transport_broken.png, id=480, 741.67087pt x 360.26595pt>
+<Figures/numerical_SUBC_parabolic_transport_broken.png, id=445, 741.67087pt x 360.26595pt>
 File: Figures/numerical_SUBC_parabolic_transport_broken.png Graphic file (type png)
 <use Figures/numerical_SUBC_parabolic_transport_broken.png>
-Package pdftex.def Info: Figures/numerical_SUBC_parabolic_transport_broken.png  used on input line 85.
+Package pdftex.def Info: Figures/numerical_SUBC_parabolic_transport_broken.png  used on input line 183.
 (pdftex.def)             Requested size: 393.63821pt x 191.20169pt.
- [16 <./Figures/numerical_SUBC_linear_d_transport.png> <./Figures/numerical_SUBC_linear_i_transport_broken.png>]
-<Figures/ERA5_angle_map.png, id=495, 578.16pt x 361.35pt>
-File: Figures/ERA5_angle_map.png Graphic file (type png)
-<use Figures/ERA5_angle_map.png>
-Package pdftex.def Info: Figures/ERA5_angle_map.png  used on input line 97.
-(pdftex.def)             Requested size: 305.92049pt x 191.20169pt.
-<Figures/ERA5_angle_histogram.png, id=496, 578.16pt x 361.35pt>
-File: Figures/ERA5_angle_histogram.png Graphic file (type png)
-<use Figures/ERA5_angle_histogram.png>
-Package pdftex.def Info: Figures/ERA5_angle_histogram.png  used on input line 104.
-(pdftex.def)             Requested size: 305.92049pt x 191.20169pt.
-) (./Textfiles/5.Discussion.tex [17 <./Figures/numerical_SUBC_parabolic_transport_broken.png>] [18 <./Figures/ERA5_angle_map.png> <./Figures/ERA5_angle_histogram.png>]) (./Textfiles/6.Conclusion.tex) (./Textfiles/Appendix.tex [19]) (.output/main.bbl [20]) [21] 
+) (./Textfiles/5.Discussion.tex [16 <./Figures/numerical_SUBC_parabolic_angle_broken.png> <./Figures/numerical_SUBC_parabolic_transport_broken.png>]) (./Textfiles/6.Conclusion.tex [17]) (./Textfiles/Appendix.tex) (.output/main.bbl [18])
+
+Package natbib Warning: There were undefined citations.
+
+[19] 
 enddocument/afterlastpage: lastpage setting LastPage.
 (.output/main.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-22>
  ***********
+
+
+LaTeX Warning: There were undefined references.
+
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: 08D9D9CFFD4C1D24CB00D06F57A78C8C;3536.
+(rerunfilecheck)             Checksum: FC00E70B3A0D2F45513D7454E2AA9992;4394.
  ) 
 Here is how much of TeX's memory you used:
- 35308 strings out of 474222
- 690692 string characters out of 5748732
- 1947975 words of memory out of 5000000
- 56806 multiletter control sequences out of 15000+600000
- 577436 words of font info for 78 fonts, out of 8000000 for 9000
+ 35240 strings out of 474222
+ 687698 string characters out of 5748732
+ 1946975 words of memory out of 5000000
+ 56745 multiletter control sequences out of 15000+600000
+ 576316 words of font info for 76 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  99i,18n,96p,2463b,1075s stack positions out of 10000i,1000n,20000p,200000b,200000s
-</usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi5.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr5.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy5.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfbx0700.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfbx0800.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfbx1000.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfbx1200.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfbx1440.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfbx2074.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfrm0500.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfrm0600.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfrm0700.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfrm0800.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfrm0900.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfrm1000.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfrm1200.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfrm1440.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfti1000.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfti1440.pfb></usr/share/texmf/fonts/type1/public/cm-super/sftt0900.pfb></usr/share/texmf/fonts/type1/public/cm-super/sftt1000.pfb>
-Output written on .output/main.pdf (22 pages, 6382659 bytes).
+</usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cmextra/cmex8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi5.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr5.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy5.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfbx0800.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfbx1000.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfbx1200.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfbx1440.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfbx2074.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfrm0500.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfrm0600.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfrm0700.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfrm0800.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfrm0900.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfrm1000.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfrm1200.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfrm1440.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfti1000.pfb></usr/share/texmf/fonts/type1/public/cm-super/sfti1440.pfb></usr/share/texmf/fonts/type1/public/cm-super/sftt0900.pfb></usr/share/texmf/fonts/type1/public/cm-super/sftt1000.pfb>
+Output written on .output/main.pdf (20 pages, 4847880 bytes).
 PDF statistics:
- 738 PDF objects out of 1000 (max. 8388607)
- 592 compressed objects within 6 object streams
- 152 named destinations out of 1000 (max. 500000)
- 281 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 671 PDF objects out of 1000 (max. 8388607)
+ 539 compressed objects within 6 object streams
+ 147 named destinations out of 1000 (max. 500000)
+ 269 words of extra memory for PDF output out of 10000 (max. 10000000)
 
