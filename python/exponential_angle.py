@@ -150,37 +150,38 @@ save_name="exponential_angle"
 plt.savefig(f"plots/{save_name}.png", dpi=400)
 plt.savefig(f"../Ekman-Spirals-with-Variable-Eddy-Viscosity-Article/Figures/{save_name}.png", dpi=400)
 
-plt.show()
 
 
 #%%%
 # ===============================
 # Plotting Transport 
 # ===============================
-k = 0.1 
+
+
+# ===============================
+# Plotting Transport (fixed nu0, k varies with phi)
+# ===============================
+nu0 = 0.01                          # same as the two-layer plot (nu1 = 0.01)
+h_ek0 = np.sqrt(2 * nu0 / f)        # ~14.1 m
+phis_T = np.linspace(1e-3, extent, 1000)
+
+T = np.array([ekman_transport(phi, k=1 / (phi * h_ek0)) for phi in phis_T])
+Tx, Ty = np.real(T), np.imag(T)
 
 plt.figure(figsize=(8, 5))
-plt.suptitle("Transport for Exponetial Model", fontsize=14)
+plt.suptitle("Transport for Exponential Model", fontsize=14)
+plt.plot(phis_T, Tx, color="C0", label=r"$T_x$")
+plt.plot(phis_T, Ty, "--", color="C0", label=r"$T_y$")
 
-T = np.array([ekman_transport(phi, k) for phi in phis])
-Tr, Ti = np.real(T), np.imag(T)
-idx = 2
-plt.plot(phis[idx:], Tr[idx:], color="C0", label=r"$T_x$")
-plt.plot(phis[idx:], Ti[idx:], linestyle="--", color="C0", label=r"$T_y$")
-
-
-plt.xlabel(r"Dimensionless layer thickness, $\varphi$ [-]",fontsize=11)
-plt.ylabel(r"Transport, $T$ [m$^2$/s]",fontsize=11)
-plt.grid(True, linestyle='--', alpha=0.6)
-
-#plt.yscale("symlog", linthresh=10)
+plt.xlabel(r"Dimensionless layer thickness, $\varphi_\text{exp}$ [-]", fontsize=11)
+plt.ylabel(r"Transport, $T$ [m$^2$/s]", fontsize=11)
+plt.grid(True, linestyle="--", alpha=0.6)
 plt.xticks(np.arange(0, extent + 0.5, 0.5))
 plt.legend(fontsize=11)
 
 save_name="exponential_transport"
 plt.savefig(f"plots/{save_name}.png", dpi=400)
 plt.savefig(f"../Ekman-Spirals-with-Variable-Eddy-Viscosity-Article/Figures/{save_name}.png", dpi=400)
-plt.show()
 
 #%%
 # ===============================
@@ -222,6 +223,7 @@ for j, phi in enumerate(phis_to_plot):
         ax.fill_between(position, 0, hEk, color=f"C{j}", alpha=0.5, ec="gray")   
 
 
+
 ax.axhline(1/k_val, linestyle=":", c="black", label=r'$1/k$')
 ax.fill_between([], [], alpha=0.5, color='gray', ec="gray", label=r"$h_\text{EK0}$")   
 
@@ -235,13 +237,12 @@ ax.grid(True, linestyle='--', alpha=0.6)
 
 
  
-plt.suptitle(r"Momentum Flux for Exponential Model",
-             fontsize=14)
+plt.suptitle(r"Momentum Flux for Exponential Model", fontsize=14)
 plt.tight_layout()
 save_name="exponential_structure"
 plt.savefig(f"plots/{save_name}.png", dpi=400)
 plt.savefig(f"../Ekman-Spirals-with-Variable-Eddy-Viscosity-Article/Figures/{save_name}.png", dpi=400)
-plt.show()
+
 
 #%%
 

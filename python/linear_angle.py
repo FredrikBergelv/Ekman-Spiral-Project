@@ -27,8 +27,8 @@ tau0 = D * C * kv(1, X0)
 
 # Ekman transport (complex): T = i * tau(z=0) / f   [m^2/s]
 T = 1j * tau0 / f
-T_real = np.real(T)
-T_imag = np.imag(T)
+Tx = np.real(T)
+Ty = np.imag(T)
 
 # Phase angle of the stress in degrees (unaffected by the scaling)
 phase = np.angle(tau0, deg=True)
@@ -61,8 +61,8 @@ plt.savefig(f"../Ekman-Spirals-with-Variable-Eddy-Viscosity-Article/Figures/{sav
 # ---------- Figure 2: Ekman transport with units ----------
 plt.figure(figsize=(8, 5))
 
-plt.plot(alpha, T_real, label=r"$T_x$", color="C0")
-plt.plot(alpha, T_imag, label="$T_y$", linestyle="--", color="C0")
+plt.plot(alpha, Tx, label=r"$T_x$", color="C0")
+plt.plot(alpha, Ty, label="$T_y$", linestyle="--", color="C0")
 
 plt.suptitle(r"Ekman Transport for Analytical Linear Model", fontsize=14)
 plt.xlabel(r"Dimensionless layer thickness, $\varphi_\text{lin}$ [-]", fontsize=11)
