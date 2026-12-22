@@ -1,6 +1,6 @@
 \section{Theory}
 \subsection{Problem formulation}
-The Ekman equation is derived from the steady-state Navier--Stokes equations on a rotating frame with shear flow. Assuming laplace friction, incompressible flow, negligible vertical motion, gives the horizontal momentum equations as
+The Ekman equation is derived from the steady-state Navier--Stokes equations on a rotating frame with shear flow. Assuming Laplace friction, incompressible flow, negligible vertical motion, gives the horizontal momentum equations as
 \begin{subequations}
 \begin{empheq}[left=\empheqlbrace]{align}
     -fv &= -\frac{1}{\rho}\frac{\mathrm{d} p}{\mathrm{d} x}
@@ -10,7 +10,7 @@ The Ekman equation is derived from the steady-state Navier--Stokes equations on 
 \end{empheq}
 \label{eq:NavierStokes}
 \end{subequations}
-where $u$ and $v$ are the horizontal velocity components, $f$ is the Coriolis parameter, $\rho$ is the fluid density, and $\nu$ is the viscosity. The flow approaches geostrophic balance $(u,v)\rightarrow (u_g,v_g)$ far away from the surface, where the friction term in \autoref{eq:NavierStokes} becomes negligible. This problem can be formulated with one equation by introducing a complex velocity as 
+where $u$ and $v$ are the horizontal velocity components, $f$ is the Coriolis parameter, $\rho$ is the fluid density, and $\nu$ is the viscosity. The flow approaches geostrophic balance $(u,v)\rightarrow (u_g,v_g)$ far away from the surface, where the friction term in \autoref{eq:NavierStokes} becomes negligible. This can be formulated with one equation by introducing a complex velocity as 
 \begin{align}
     U \equiv u + iv,
     \label{eq:ComplexVelocity}
@@ -61,7 +61,7 @@ where
 \begin{equation}
     \kappa^2 \equiv \frac{f}{\nu}.
 \end{equation}
-Here, an inverse decay scale $\kappa$ has been introduced to the system. \autoref{eq:MomentumFlux} is similar to equations such as the Helmholtz equation and the time-independent Schrödinger equation, where $\kappa$ becomes analogous to the potential. The new equation also has a clear physical interpretation, as it describes the vertical structure of the momentum flux in the Ekman problem. Using \autoref{eq:BoundaryConditions} and \ref{eq:UtoTau}, the boundary conditions become
+Here, an inverse decay scale $\kappa$ has been introduced to the system. \autoref{eq:MomentumFlux} is similar to equations such as the Helmholtz equation and the time-independent Schrödinger equation, where $\kappa$ becomes analogous to the potential. The new equation also has a clear physical interpretation, as it describes the vertical structure of the momentum flux in the Ekman layer. Using \autoref{eq:BoundaryConditions} and \ref{eq:UtoTau}, the boundary conditions become
 \begin{subequations}
     \label{eq:MomentumFluxBoundaryConditions}
 \begin{align}
@@ -84,7 +84,7 @@ T = \int_0^\infty \left[U - U_g\right] \mathrm{d}z = \frac{i}{f}\tau(z=0),
 which is proportional to the vertical momentum flux at the surface. Thus, the surface stress at the ground is proportional to the Ekman transport of the fluid column.
 
 \subsection{The classical solution}
-The classical solution to the Ekman equation is obtained when the viscosity is constant with altitude and was found by \citet{ekman1905}. In this case the solution is
+The classical solution to the Ekman equation is obtained when the viscosity is constant with altitude and was found by \citet{Ekman1902}. In this case the solution is
 \begin{equation}
     \tau(z)=\nu U_g \frac{1+i}{h_\text{Ek}} e^{- \frac{1+i}{h_\text{Ek}} z},
     \label{eq:EkmanConstant}
@@ -94,7 +94,7 @@ where
     h_\text{Ek}\equiv\sqrt{\frac{2\nu}{f}}
     \label{eq:EkmanHeight}
 \end{equation}
-is the Ekman height scale. The surface angle of the classical Ekman theory gives \ang{45}, since the solution is equally real and imaginary at $z=0$. The transport yields an angle of \ang{90} from the surface wind-turing, meaning that the transport and surface wind is perpendicular.
+is the Ekman height scale. The surface angle of the classical Ekman theory gives \ang{45}, since the real and imaginary part are equally large at $z=0$. The transport yields an angle of \ang{90} from the surface wind-turning, meaning that the transport and surface wind is perpendicular.
 
 \subsection{Variable-viscosity models}
 \subsubsection{The two layer model}
@@ -201,7 +201,7 @@ with the non-dimensional layer thickness $\varphi_\text{lin}$ is the ratio betwe
 \begin{equation}
   \varphi_\text{lin} = \frac{H}{h_\text{EK}(0)} = \sqrt{\frac{f\nu_0}{2}} \bigg/ \frac{\mathrm{d}\nu}{\mathrm{d}z}.
 \end{equation}
-With the boundary conditions \autoref{eq:MomentumFluxBoundaryConditions} becomes fully solvable. By defining the helper variable
+With the boundary conditions \autoref{eq:MomentumFlux} becomes fully solvable. By defining the helper variable
 \begin{equation}
     X(\tilde z)=2(1+i)\varphi_\text{lin}\sqrt{1+\tilde z} \implies X^2\frac{\mathrm{d}^2\tau}{\mathrm{d}X^2}-X\frac{\mathrm{d}\tau}{\mathrm{d}X}-X^2\tau=0,
 \end{equation} 
@@ -226,7 +226,7 @@ Notably, this expression is very similar to \autoref{eq:ExponetialAngle}, but wi
 \subsubsection{The numerical parabolic viscosity model using the simplified upper boundary condition}
 There is difficulty solving \autoref{eq:MomentumFlux} due to the altitude dependence of the viscosity $\nu(z)$. Analytical solutions therefore exist only for specific viscosity profiles that allow the equation to be transformed into a solvable form. \autoref{eq:MomentumFlux} is furthermore also difficult to solve numerically, as the upper boundary condition is asymptotic. This will put limits on the viscosity profiles to study, as the viscosity cannot increase with altitude continuously. In the physical world, this makes sense, since we assume that high up in the atmosphere (or deep down in the ocean), the flow becomes laminar and the turbulent viscosity small.
 
-A solution to solve this problem is to introduce a simplified upper boundary condition. For the two-layer model, this is reduced to a 1.5 layer model, where we assume that the upper-level viscosity is negligible ($\nu_2\approx0$), which corresponds to the upper dashed curve in \autoref{fig:2layer_angle}. This also makes physical sense, since we know that both the atmosphere and the ocean consist of a boundary layer where turbulent mixing takes place. Allowing the viscosity to vary freely in the lower layer reduces the problem to a simplified upper boundary condition model. This will allow viscosity profiles that do not converge at $z\rightarrow\infty$, since the new domain is between $z\in[0,H_\text{BL}]$. This modifies the boundary conditions in \autoref{eq:MomentumFluxBoundaryConditions} as 
+A solution to solve this is to introduce a simplified upper boundary condition. For the two-layer model, this is reduced to a 1.5 layer model, where we assume that the upper-level viscosity is negligible ($\nu_2\approx0$), which corresponds to the upper dashed curve in \autoref{fig:2layer_angle}. This also makes physical sense, since we know that both the atmosphere and the ocean consist of a boundary layer where turbulent mixing takes place. Allowing the viscosity to vary freely in the lower layer reduces to a simplified upper boundary condition model. This will allow viscosity profiles that do not converge at $z\rightarrow\infty$, since the new domain is between $z\in[0,H_\text{BL}]$. This modifies the boundary conditions in \autoref{eq:MomentumFluxBoundaryConditions} as 
 \begin{subequations}
 \label{eq:NewBoundaryConditions}
 \begin{align}

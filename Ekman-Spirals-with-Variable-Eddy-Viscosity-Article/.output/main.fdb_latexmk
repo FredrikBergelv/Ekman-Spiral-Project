@@ -1,17 +1,17 @@
 # Fdb version 4
-["bibtex .output/main"] 1797946392.05822 ".output/main.aux" ".output/main.bbl" ".output/main" 1797946400.61835 2
+["bibtex .output/main"] 1797948638.36228 ".output/main.aux" ".output/main.bbl" ".output/main" 1797949210.21148 0
   "./Textfiles/Ekman-Spirals-with-Variable-Eddy-Viscosity.bib" 1797945370.25244 18288 f3df405c6a38cbe3e11f11383859018e ""
-  ".output/main.aux" 1797946400.12653 28157 f62865df352425cc61df80912312b647 "pdflatex"
+  ".output/main.aux" 1797949209.93203 28157 dbb84bab58e99c1b1667f454e0aef10a "pdflatex"
   "/usr/share/texlive/texmf-dist/bibtex/bst/natbib/plainnat.bst" 1233624470 26816 ffe5423d2019860bad9f54bc402fac15 ""
   (generated)
   ".output/main.bbl"
   ".output/main.blg"
   (rewritten before read)
-["pdflatex"] 1797946392.74732 "/home/fredrik/Documents/Ekman-Spiral-Project/Ekman-Spirals-with-Variable-Eddy-Viscosity-Article/main.tex" ".output/main.pdf" "main" 1797946400.61875 0
-  ".output/main.aux" 1797946400.12653 28157 f62865df352425cc61df80912312b647 "pdflatex"
-  ".output/main.bbl" 1797946392.15545 7127 b670285c5c84561b00ba70bbd8c92383 "bibtex .output/main"
-  ".output/main.out" 1797946400.13053 4833 410faf7adb92b94fa9676ba5f4f5d902 "pdflatex"
-  ".output/main.toc" 1797946400.13153 2295 af9cb28b768a06c4a8f6aa3966e0c793 "pdflatex"
+["pdflatex"] 1797949199.46594 "/home/fredrik/Documents/Ekman-Spiral-Project/Ekman-Spirals-with-Variable-Eddy-Viscosity-Article/main.tex" ".output/main.pdf" "main" 1797949210.21169 0
+  ".output/main.aux" 1797949209.93203 28157 dbb84bab58e99c1b1667f454e0aef10a "pdflatex"
+  ".output/main.bbl" 1797948638.47693 7127 b670285c5c84561b00ba70bbd8c92383 "bibtex .output/main"
+  ".output/main.out" 1797949209.93403 4833 410faf7adb92b94fa9676ba5f4f5d902 "pdflatex"
+  ".output/main.toc" 1797949209.93403 2295 af9cb28b768a06c4a8f6aa3966e0c793 "pdflatex"
   "/etc/texmf/web2c/texmf.cnf" 1732548902.53758 475 c0e671620eb5563b2130f56340a5fde8 ""
   "/home/fredrik/Documents/Ekman-Spiral-Project/Ekman-Spirals-with-Variable-Eddy-Viscosity-Article/main.tex" 1797944064.43543 1246 23f1f6065c52cfd8f68970bb32429b8b ""
   "/usr/share/texlive/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
@@ -294,12 +294,12 @@
   "Other/Information.tex" 1788347487.31411 638 a0a02d91e5dd134f561023ba115ce879 ""
   "Other/Premable.tex" 1781651647.8161 2293 7194d1a217a69d629026ffc123d11cec ""
   "Other/Title.tex" 1779178318.8298 1523 ea7c955c80f1d897bd034f6a1a1fb22b ""
-  "Textfiles/1.Background.tex" 1797945716.38673 3737 9064b7fdeaa7d478a5ae794783346c93 ""
-  "Textfiles/2.Theory.tex" 1797849249.12236 15695 55aad355bc4528228aa57e3a9172dea5 ""
-  "Textfiles/3.Methodology.tex" 1797935281.24293 6177 d09eaecb5c9069a0d5f58c4a2e23cc2c ""
-  "Textfiles/4.Results.tex" 1797946392.55945 26365 8d1de989aedb42654791d946e2537c33 ""
-  "Textfiles/5.Discussion.tex" 1797936389.04816 3210 f4ba9b942ad403bfe04e714fe9cf2574 ""
-  "Textfiles/6.Conclusion.tex" 1788176038.47323 2183 f38d0e007ffc8852e242390064a44c6d ""
+  "Textfiles/1.Background.tex" 1797947770.11104 3783 6fca25c6a7cf11e6509516e79de5e390 ""
+  "Textfiles/2.Theory.tex" 1797948851.37369 15651 4b1e3a057c1dde3c63819f68176c7010 ""
+  "Textfiles/3.Methodology.tex" 1797948890.63747 6171 b5730cf55479c74987af65ca6700c861 ""
+  "Textfiles/4.Results.tex" 1797946736.7494 26401 66b581357cedbba585ab1fd429a496aa ""
+  "Textfiles/5.Discussion.tex" 1797948482.52011 3998 6577ecb27ccd780b5ef420e7e783ad30 ""
+  "Textfiles/6.Conclusion.tex" 1797949198.96886 2297 0c61d4601f40d9b373bc099fe1b924b6 ""
   "Textfiles/Appendix.tex" 1797938080.3185 496 d49e6b4ac3abf9924424b65fe666ede4 ""
   "main.tex" 1797944064.43543 1246 23f1f6065c52cfd8f68970bb32429b8b ""
   (generated)
