@@ -1,5 +1,8 @@
 \section{Methodology}
-\subsection{The numerical method}
+\subsection{Evaluating the models}
+For each model the vertical structure of $\tau$, the surface angle, and transport was computed. The Bessel functions were evaluated using the \texttt{SciPy} package in Python. Each evaluation used the fixed geostrophic wind speed of $U_g=\SI{10}{\meter\per\second}$ and the Coriolis parameter of $f=\SI{1e-4}{\per\second}$. For each model, the result was compared to the dimensionless numbers, to easily evaluate how they behave. The limits $\varphi\ll1$ and $\varphi\gg1$ were analysed directly from the governing equation, and compared with the plots. 
+
+\subsubsection{The numerical method}
 \autoref{eq:MomentumFlux} was solved numerically as a boundary value problem using the \texttt{solve\_bvp} routine available in \texttt{SciPy} \citep{virtanen2020}. For the SUBC model, the equation was shown to be expressed in terms of a dimensionless layer thickness by using an height-normalized eddy viscosity profile, $\tilde{\nu}(z)$. Separating \ref{eq:SUBCParabolic} into zonal and meridional components yields
 \begin{subequations}
     \label{eq:Method}
@@ -58,7 +61,17 @@ and $\hat{\nu}/\epsilon\gg1$ is assumed.
 The SUBC model equations were solved iteratively on a vertical grid with the imposed boundary conditions. The solver required an initial guess, which was chosen as the classical solution for a constant viscosity. The final solution was found when the iterative solution reached a steady state.
 
 \subsection{Analysis using the single column model}
+In order to compare the theoretical framework with actual data a single column model (SCM) was used. The SCM is part of the larger model OpenIFS c43r3, developed by ECMWF \citep{Huijnen2022}. The data used in this study was from Stockholm Sweden and cover the period from 2020-10-08 00:00:00 to 2020-10-1100:00:00. The SCM was forced with data from ERA5 \citep{C3S2018} and run for several different surface roughness lengths ($z_0$), from smooth to rough, which have a large impact of the structure on the Ekman layer. 
 
-The Single Column Model (SCM) represents one column of the atmosphere. In this study, the column had an area of ($9\times9$)\si{\kilo\meter\squared} and was used to investigate the physical processes within this column \citep{Huijnen2022}. The main strength of the SCM is that it simplifies the complex coupled horizontal behaviour of the atmosphere, providing a more controlled environment for studying individual processes. The SCM is part of the larger model OpenIFS c43r3, developed by ECMWF \citep{Huijnen2022}. The data used in this study was from Stockholm Sweden and cover the period from 2020-10-08 00:00:00 to 2020-10-1100:00:00.
+The output consisted of the prognostic wind, turbulent momentum flux, and the boundary layer height. Heights were taken relative to the ground, and the profiles were cut at $z=\SI{2}{\kilo\meter}$. The momentum flux was divided by the air density $\rho=\SI{1.225}{\kilogram\per\meter\cubed}$ to give a kinematic flux $\tau$. The data was separated into day (06--18 local time) and night, to avoid analysis of the nocturnal boundary layer, which behaves very differently from the Ekman layer. The winds and fluxes were rotated so that the reference geostrophic wind pointed along the $x$-axis, with the reference taken as the height-weighted mean of $U_g$ over the profile. All fields were then averaged over time to obtain mean day profiles, which correspond to the steady state assumed in the theory.
 
-The model input was provided through the \texttt{scm\_in.nc} file together with the chosen forcing. The model produces both prognostic and diagnostic output. Prognostic variables are quantities that are solved for by the model, such as temperature, specific humidity, potential temperature, and the wind components $u$ and $v$. Diagnostic variables are quantities calculated from the model state, such as surface fluxes, vertical velocity and turbulent momentum stresses.
+The SCM does not use a prescribed viscosity profile, so an effective eddy viscosity was diagnosed from the model output. The mean shear was computed on the half levels by finite differences, with $U=0$ at the ground. The viscosity was thus calculated as  
+\begin{equation}
+    \nu=\frac{\tau\,\overline{\mathrm{d}U/\mathrm{d}z}}{\left|\mathrm{d}U/\mathrm{d}z\right|^2},
+\end{equation}
+which is the value that best satisfies $\tau=\nu\,\mathrm{d}U/\mathrm{d}z$. 
+%Where the shear was weak ($<\SI{e-4}{\per\second}$), and as a lower limit everywhere, $\nu$ was set to the molecular value $\SI{1.51e-5}{\meter\squared\per\second}$.
+
+The Ekman equation (\autoref{eq:EkmanEquation}) was then solved numerically on the SCM's own vertical grid using the diagnosed $\nu(z)$ with the appropriate boundary conditions. The resulting wind, momentum flux and surface angle were compared with those of the SCM. The agreement was quantified by the relative root-mean-square deviations of $U$ and $\tau$, and by the difference in surface angle. 
+
+A similar comparison with the linear model (\autoref{eq:linear}) solved numerically on the SCM's own vertical grid and the SCM data was also done. The linear viscosity was set as $\nu(z)=\nu_0+\frac{\mathrm{d}\nu}{\mathrm{d}z}z$, where $\nu_0$ is the SCM viscosity at the lowest half level and the slope is a least-squares fit of a line forced through $(0,\nu_0)$ and to the level where the SCM viscosity stayed within \SI{10}{\percent} of the line, and never beyond the maximum viscosity. This result was then compared to that of using a fixed viscosity as in the classical Ekman theory. 

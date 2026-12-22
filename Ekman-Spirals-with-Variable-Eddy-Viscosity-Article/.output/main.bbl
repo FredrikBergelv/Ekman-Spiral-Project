@@ -1,86 +1,86 @@
-\begin{thebibliography}{10}
+\begin{thebibliography}{12}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
   \providecommand{\doi}[1]{doi: #1}\else
   \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
 
-\bibitem[Bressan and Constantin()]{bressan2019}
+\bibitem[Bressan and Constantin(2019)]{bressan2019}
 A.~Bressan and A.~Constantin.
 \newblock The {{Deflection Angle}} of {{Surface Ocean Currents From}} the {{Wind Direction}}.
-\newblock 124\penalty0 (11):\penalty0 7412--7420.
+\newblock \emph{Journal of Geophysical Research: Oceans}, 124\penalty0 (11):\penalty0 7412--7420, November 2019.
 \newblock ISSN 2169-9275, 2169-9291.
 \newblock \doi{10.1029/2019JC015454}.
-\newblock URL \url{https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2019JC015454}.
 
-\bibitem[Constantin()]{constantin2021}
+\bibitem[{C3S}(2018)]{C3S2018}
+{C3S}.
+\newblock {{ERA5}} hourly data on single levels from 1940 to present, 2018.
+
+\bibitem[Constantin(2021)]{constantin2021}
 Adrian Constantin.
 \newblock Frictional effects in wind-driven ocean currents.
-\newblock 115\penalty0 (1):\penalty0 1--14.
+\newblock \emph{Geophysical \& Astrophysical Fluid Dynamics}, 115\penalty0 (1):\penalty0 1--14, January 2021.
 \newblock ISSN 0309-1929, 1029-0419.
 \newblock \doi{10.1080/03091929.2020.1748614}.
-\newblock URL \url{https://www.tandfonline.com/doi/full/10.1080/03091929.2020.1748614}.
 
-\bibitem[Dritschel et~al.()Dritschel, Paldor, and Constantin]{dritschel2020}
+\bibitem[Dritschel et~al.(2020)Dritschel, Paldor, and Constantin]{dritschel2020}
 David~G. Dritschel, Nathan Paldor, and Adrian Constantin.
 \newblock The {{Ekman}} spiral for piecewise-uniform viscosity.
-\newblock 16\penalty0 (5):\penalty0 1089--1093.
+\newblock \emph{Ocean Science}, 16\penalty0 (5):\penalty0 1089--1093, September 2020.
 \newblock ISSN 1812-0792.
 \newblock \doi{10.5194/os-16-1089-2020}.
-\newblock URL \url{https://os.copernicus.org/articles/16/1089/2020/}.
 
-\bibitem[Grisogono()]{grisogono1995}
+\bibitem[Ekman(1902)]{Ekman1902}
+V.~Walfrid Ekman.
+\newblock \emph{{Om jordrotationens inverkan p\aa{} vindstr\"ommar i hafvet}}.
+\newblock PhD thesis, Uppsala, Kristiania, 1902.
+
+\bibitem[Grisogono(1995)]{grisogono1995}
 Branko Grisogono.
 \newblock A generalized {{Ekman}} layer profile with gradually varying eddy diffusivities.
-\newblock 121\penalty0 (522):\penalty0 445--453.
+\newblock \emph{Quarterly Journal of the Royal Meteorological Society}, 121\penalty0 (522):\penalty0 445--453, January 1995.
 \newblock ISSN 0035-9009, 1477-870X.
 \newblock \doi{10.1002/qj.49712152211}.
-\newblock URL \url{https://rmets.onlinelibrary.wiley.com/doi/10.1002/qj.49712152211}.
 
-\bibitem[Guan et~al.()Guan, Fečkan, and Wang]{guan2023}
-Yi~Guan, Michal Fečkan, and JinRong Wang.
+\bibitem[Guan et~al.(2023)Guan, Fe{\v c}kan, and Wang]{guan2023}
+Yi~Guan, Michal Fe{\v c}kan, and JinRong Wang.
 \newblock The {{Ekman}} spiral for two types of eddy viscosities.
-\newblock 102\penalty0 (11):\penalty0 2925--2938.
+\newblock \emph{Applicable Analysis}, 102\penalty0 (11):\penalty0 2925--2938, July 2023.
 \newblock ISSN 0003-6811, 1563-504X.
 \newblock \doi{10.1080/00036811.2022.2044026}.
-\newblock URL \url{https://www.tandfonline.com/doi/full/10.1080/00036811.2022.2044026}.
 
-\bibitem[Huijnen et~al.()Huijnen, Le~Sager, Köhler, Carver, Rémy, Flemming, Chabrillat, Errera, and Van~Noije]{Huijnen2022}
-Vincent Huijnen, Philippe Le~Sager, Marcus~O. Köhler, Glenn Carver, Samuel Rémy, Johannes Flemming, Simon Chabrillat, Quentin Errera, and Twan Van~Noije.
+\bibitem[Huijnen et~al.(2022)Huijnen, Le~Sager, K{\"o}hler, Carver, R{\'e}my, Flemming, Chabrillat, Errera, and Van~Noije]{Huijnen2022}
+Vincent Huijnen, Philippe Le~Sager, Marcus~O. K{\"o}hler, Glenn Carver, Samuel R{\'e}my, Johannes Flemming, Simon Chabrillat, Quentin Errera, and Twan Van~Noije.
 \newblock {{OpenIFS}}/{{AC}}: Atmospheric chemistry and aerosol in {{OpenIFS}} 43r3.
-\newblock 15\penalty0 (15):\penalty0 6221--6241.
+\newblock \emph{Geoscientific Model Development}, 15\penalty0 (15):\penalty0 6221--6241, August 2022.
 \newblock ISSN 1991-9603.
 \newblock \doi{10.5194/gmd-15-6221-2022}.
-\newblock URL \url{https://gmd.copernicus.org/articles/15/6221/2022/}.
 
-\bibitem[Ionescu-Kruse()]{ionescu-kruse2021}
-Delia Ionescu-Kruse.
+\bibitem[{Ionescu-Kruse}(2021)]{ionescu-kruse2021}
+Delia {Ionescu-Kruse}.
 \newblock Analytical {{Atmospheric Ekman-Type Solutions}} with {{Height-Dependent Eddy Viscosities}}.
-\newblock 23\penalty0 (1):\penalty0 18.
+\newblock \emph{Journal of Mathematical Fluid Mechanics}, 23\penalty0 (1):\penalty0 18, February 2021.
 \newblock ISSN 1422-6928, 1422-6952.
 \newblock \doi{10.1007/s00021-020-00543-1}.
-\newblock URL \url{http://link.springer.com/10.1007/s00021-020-00543-1}.
 
-\bibitem[Miles()]{miles1994}
+\bibitem[Miles(1994)]{miles1994}
 John Miles.
 \newblock Analytical solutions for the {{Ekman}} layer.
-\newblock 67\penalty0 (1--2):\penalty0 1--10.
+\newblock \emph{Boundary-Layer Meteorology}, 67\penalty0 (1-2):\penalty0 1--10, January 1994.
 \newblock ISSN 0006-8314, 1573-1472.
 \newblock \doi{10.1007/BF00705505}.
-\newblock URL \url{http://link.springer.com/10.1007/BF00705505}.
 
-\bibitem[Virtanen et~al.()Virtanen, Gommers, Oliphant, Haberland, Reddy, Cournapeau, Burovski, Peterson, Weckesser, Bright, Van Der~Walt, Brett, Wilson, Millman, Mayorov, Nelson, Jones, Kern, Larson, Carey, Polat, Feng, Moore, VanderPlas, Laxalde, Perktold, Cimrman, Henriksen, Quintero, Harris, Archibald, Ribeiro, Pedregosa, Van~Mulbregt, {SciPy 1.0 Contributors}, Vijaykumar, Bardelli, Rothberg, Hilboll, Kloeckner, Scopatz, Lee, Rokem, Woods, Fulton, Masson, Häggström, Fitzgerald, Nicholson, Hagen, Pasechnik, Olivetti, Martin, Wieser, Silva, Lenders, Wilhelm, Young, Price, Ingold, Allen, Lee, Audren, Probst, Dietrich, Silterra, Webber, Slavič, Nothman, Buchner, Kulick, Schönberger, De~Miranda~Cardoso, Reimer, Harrington, Rodríguez, Nunez-Iglesias, Kuczynski, Tritz, Thoma, Newville, Kümmerer, Bolingbroke, Tartre, Pak, Smith, Nowaczyk, Shebanov, Pavlyk, Brodtkorb, Lee, McGibbon, Feldbauer, Lewis, Tygier, Sievert, Vigna, Peterson, More, Pudlik, Oshima, Pingel, Robitaille, Spura, Jones, Cera, Leslie, Zito, Krauss, Upadhyay, Halchenko, and Vázquez-Baeza]{virtanen2020}
-Pauli Virtanen, Ralf Gommers, Travis~E. Oliphant, Matt Haberland, Tyler Reddy, David Cournapeau, Evgeni Burovski, Pearu Peterson, Warren Weckesser, Jonathan Bright, Stéfan~J. Van Der~Walt, Matthew Brett, Joshua Wilson, K.~Jarrod Millman, Nikolay Mayorov, Andrew R.~J. Nelson, Eric Jones, Robert Kern, Eric Larson, C~J Carey, İlhan Polat, Yu~Feng, Eric~W. Moore, Jake VanderPlas, Denis Laxalde, Josef Perktold, Robert Cimrman, Ian Henriksen, E.~A. Quintero, Charles~R. Harris, Anne~M. Archibald, Antônio~H. Ribeiro, Fabian Pedregosa, Paul Van~Mulbregt, {SciPy 1.0 Contributors}, Aditya Vijaykumar, Alessandro~Pietro Bardelli, Alex Rothberg, Andreas Hilboll, Andreas Kloeckner, Anthony Scopatz, Antony Lee, Ariel Rokem, C.~Nathan Woods, Chad Fulton, Charles Masson, Christian Häggström, Clark Fitzgerald, David~A. Nicholson, David~R. Hagen, Dmitrii~V. Pasechnik, Emanuele Olivetti, Eric Martin, Eric Wieser, Fabrice Silva, Felix Lenders, Florian Wilhelm, G.~Young, Gavin~A. Price, Gert-Ludwig Ingold, Gregory~E. Allen, Gregory~R. Lee, Hervé Audren, Irvin Probst, Jörg~P. Dietrich, Jacob Silterra, James~T Webber, Janko Slavič, Joel Nothman, Johannes Buchner, Johannes Kulick, Johannes~L. Schönberger, José~Vinícius De~Miranda~Cardoso, Joscha Reimer, Joseph Harrington, Juan Luis~Cano Rodríguez, Juan Nunez-Iglesias, Justin Kuczynski, Kevin Tritz, Martin Thoma, Matthew Newville, Matthias Kümmerer, Maximilian Bolingbroke, Michael Tartre, Mikhail Pak, Nathaniel~J. Smith, Nikolai Nowaczyk, Nikolay Shebanov, Oleksandr Pavlyk, Per~A. Brodtkorb, Perry Lee, Robert~T. McGibbon, Roman Feldbauer, Sam Lewis, Sam Tygier, Scott Sievert, Sebastiano Vigna, Stefan Peterson, Surhud More, Tadeusz Pudlik, Takuya Oshima, Thomas~J. Pingel, Thomas~P. Robitaille, Thomas Spura, Thouis~R. Jones, Tim Cera, Tim Leslie, Tiziano Zito, Tom Krauss, Utkarsh Upadhyay, Yaroslav~O. Halchenko, and Yoshiki Vázquez-Baeza.
+\bibitem[Virtanen et~al.(2020)Virtanen, Gommers, Oliphant, Haberland, Reddy, Cournapeau, Burovski, Peterson, Weckesser, Bright, Van Der~Walt, Brett, Wilson, Millman, Mayorov, Nelson, Jones, Kern, Larson, Carey, Polat, Feng, Moore, VanderPlas, Laxalde, Perktold, Cimrman, Henriksen, Quintero, Harris, Archibald, Ribeiro, Pedregosa, Van~Mulbregt, {SciPy 1.0 Contributors}, Vijaykumar, Bardelli, Rothberg, Hilboll, Kloeckner, Scopatz, Lee, Rokem, Woods, Fulton, Masson, H{\"a}ggstr{\"o}m, Fitzgerald, Nicholson, Hagen, Pasechnik, Olivetti, Martin, Wieser, Silva, Lenders, Wilhelm, Young, Price, Ingold, Allen, Lee, Audren, Probst, Dietrich, Silterra, Webber, Slavi{\v c}, Nothman, Buchner, Kulick, Sch{\"o}nberger, De~Miranda~Cardoso, Reimer, Harrington, Rodr{\'i}guez, {Nunez-Iglesias}, Kuczynski, Tritz, Thoma, Newville, K{\"u}mmerer, Bolingbroke, Tartre, Pak, Smith, Nowaczyk, Shebanov, Pavlyk, Brodtkorb, Lee, McGibbon, Feldbauer, Lewis, Tygier, Sievert, Vigna, Peterson, More, Pudlik, Oshima, Pingel, Robitaille, Spura, Jones, Cera, Leslie, Zito, Krauss, Upadhyay, Halchenko, and {V{\'a}zquez-Baeza}]{virtanen2020}
+Pauli Virtanen, Ralf Gommers, Travis~E. Oliphant, Matt Haberland, Tyler Reddy, David Cournapeau, Evgeni Burovski, Pearu Peterson, Warren Weckesser, Jonathan Bright, St{\'e}fan~J. Van Der~Walt, Matthew Brett, Joshua Wilson, K.~Jarrod Millman, Nikolay Mayorov, Andrew R.~J. Nelson, Eric Jones, Robert Kern, Eric Larson, C~J Carey, {\.I}lhan Polat, Yu~Feng, Eric~W. Moore, Jake VanderPlas, Denis Laxalde, Josef Perktold, Robert Cimrman, Ian Henriksen, E.~A. Quintero, Charles~R. Harris, Anne~M. Archibald, Ant{\^o}nio~H. Ribeiro, Fabian Pedregosa, Paul Van~Mulbregt, {SciPy 1.0 Contributors}, Aditya Vijaykumar, Alessandro~Pietro Bardelli, Alex Rothberg, Andreas Hilboll, Andreas Kloeckner, Anthony Scopatz, Antony Lee, Ariel Rokem, C.~Nathan Woods, Chad Fulton, Charles Masson, Christian H{\"a}ggstr{\"o}m, Clark Fitzgerald, David~A. Nicholson, David~R. Hagen, Dmitrii~V. Pasechnik, Emanuele Olivetti, Eric Martin, Eric Wieser, Fabrice Silva, Felix Lenders, Florian Wilhelm, G.~Young, Gavin~A. Price, Gert-Ludwig Ingold, Gregory~E. Allen, Gregory~R. Lee, Herv{\'e} Audren, Irvin Probst, J{\"o}rg~P. Dietrich, Jacob Silterra, James~T Webber, Janko Slavi{\v c}, Joel Nothman, Johannes Buchner, Johannes Kulick, Johannes~L. Sch{\"o}nberger, Jos{\'e}~Vin{\'i}cius De~Miranda~Cardoso, Joscha Reimer, Joseph Harrington, Juan Luis~Cano Rodr{\'i}guez, Juan {Nunez-Iglesias}, Justin Kuczynski, Kevin Tritz, Martin Thoma, Matthew Newville, Matthias K{\"u}mmerer, Maximilian Bolingbroke, Michael Tartre, Mikhail Pak, Nathaniel~J. Smith, Nikolai Nowaczyk, Nikolay Shebanov, Oleksandr Pavlyk, Per~A. Brodtkorb, Perry Lee, Robert~T. McGibbon, Roman Feldbauer, Sam Lewis, Sam Tygier, Scott Sievert, Sebastiano Vigna, Stefan Peterson, Surhud More, Tadeusz Pudlik, Takuya Oshima, Thomas~J. Pingel, Thomas~P. Robitaille, Thomas Spura, Thouis~R. Jones, Tim Cera, Tim Leslie, Tiziano Zito, Tom Krauss, Utkarsh Upadhyay, Yaroslav~O. Halchenko, and Yoshiki {V{\'a}zquez-Baeza}.
 \newblock {{SciPy}} 1.0: Fundamental algorithms for scientific computing in {{Python}}.
-\newblock 17\penalty0 (3):\penalty0 261--272.
+\newblock \emph{Nature Methods}, 17\penalty0 (3):\penalty0 261--272, March 2020.
 \newblock ISSN 1548-7091, 1548-7105.
 \newblock \doi{10.1038/s41592-019-0686-2}.
-\newblock URL \url{https://www.nature.com/articles/s41592-019-0686-2}.
 
-\bibitem[Wallace and Hobbs()]{wallace2006}
+\bibitem[Wallace and Hobbs(2006)]{wallace2006}
 John~Michael Wallace and Peter~Victor Hobbs.
 \newblock \emph{Atmospheric Science: An Introductory Survey}.
-\newblock Number volume 92 in International Geophysics Series. Academic press, 2nd ed edition.
+\newblock Number volume 92 in International Geophysics Series. Academic press, Amsterdam Paris, 2nd ed edition, 2006.
 \newblock ISBN 978-0-12-732951-2.
 
 \end{thebibliography}

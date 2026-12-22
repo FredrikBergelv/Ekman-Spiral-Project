@@ -142,7 +142,13 @@ and using the derived solution for the vertical momentum flux, the surface wind 
 
 
 \subsubsection{The exponential decaying viscosity model}
-Another viscosity profile that can provide an analytical solution is an exponentially decaying viscosity with altitude. Here the viscosity is set to decay from an initial viscosity of $\nu_0$, with a decay rate of $k$ as $\nu(z)=\nu_0\exp\left(-kz\right)$. Solving \autoref{eq:MomentumFlux} with this viscosity profile can be done by introducing the new variable 
+Another viscosity profile that can provide an analytical solution is an exponentially decaying viscosity with altitude. Here the viscosity is set to decay from an initial viscosity of $\nu_0$, with a decay rate of $k$ as $\nu(z)=\nu_0\exp\left(-kz\right)$. In the non-dimensional height
+$\tilde z=kz$ the momentum flux equation becomes
+\begin{equation}
+    \frac{\mathrm{d}^2\tau}{\mathrm{d}\tilde z^2}=2i\varphi_\text{exp}^2e^{\tilde z}\,\tau.
+    \label{eq:UnsolvedExponetial}
+\end{equation}
+Solving \autoref{eq:UnsolvedExponetial} with this viscosity profile can be done by introducing the new variable 
 \begin{equation}
     t=2\left(1+i\right)\,\varphi_\text{exp}\, e^{\frac{kz}{2}}.
 \end{equation}
@@ -197,22 +203,24 @@ with the non-dimensional layer thickness $\varphi_\text{lin}$ is the ratio betwe
 \end{equation}
 With the boundary conditions \autoref{eq:MomentumFluxBoundaryConditions} becomes fully solvable. By defining the helper variable
 \begin{equation}
-    X(\tilde z)=2(1+i)\varphi_\text{lin}\sqrt{1+\tilde z}
+    X(\tilde z)=2(1+i)\varphi_\text{lin}\sqrt{1+\tilde z} \implies X^2\frac{\mathrm{d}^2\tau}{\mathrm{d}X^2}-X\frac{\mathrm{d}\tau}{\mathrm{d}X}-X^2\tau=0,
 \end{equation} 
-and using the ansatz
+which is a modified Bessel equation of order one, with the solution 
 \begin{equation}
-    \tau(\tilde z)=C\sqrt{1+\tilde z}K_1(X(\tilde z))
+    \tau(X)=X\left[ C_1I_1(X)+C_2K_1(X)\right].
 \end{equation}
-with the boundary conditions gives 
+where $C_1$ and $C_2$ are constants, while $I_1 (t)$ and $K_1 (t)$ are modified Bessel functions of the first and second
+kind of order one, respectively. Using the boundary condition that $\tau(X\to\infty)=\tau(z\to\infty)=0$, yields $C_1=0$, and the second boundary condition gives the final answer of 
 \begin{equation}
-    C=\frac{(1+i)fU_g}{2\varphi_\text{lin} K_0(X_0)}.
-\end{equation}
-The solution for the linear increasing viscosity can thus be written as 
-\begin{equation}
-    \tau(\tilde z)=\frac{(1+i)fU_g\sqrt{1+\tilde z}}{2\varphi_\text{lin} K_0(X_0)}K_1(X(\tilde z))
+    \tau(\tilde z)=\frac{(1+i)fU_g\sqrt{1+\tilde z}}{2\varphi_\text{lin} K_0(X_0)}K_1(X(\tilde z)).
     \label{eq:linear}
 \end{equation}
-The surface turning angle can be found by taking the argument of \autoref{eq:linear}. 
+The surface turning angle can be found by taking the argument of \autoref{eq:linear} as 
+\begin{equation}
+    \theta=\ang{45}-\arg\left[\frac{K_0(2[1+i]\varphi_\text{lin})}{K_1(2[1+i]\varphi_\text{lin})}\right].
+    \label{eq:LinearAngle}
+\end{equation}
+Notably, this expression is very similar to \autoref{eq:ExponetialAngle}, but with opposite sign on the second term. 
 
 
 \subsubsection{The numerical parabolic viscosity model using the simplified upper boundary condition}
